@@ -1,4 +1,5 @@
 # Cross-Script Civic QA
+**Live demo:** https://cross-script-civic-qa-mu.vercel.app
 
 Cross-script civic Q&A system for Pakistani e-governance. It takes Urdu, Roman Urdu and English questions and answers them with verified, citation-backed passages on passport services from official government sources.
 
@@ -49,7 +50,7 @@ question ─▶ normalize ─▶ request rules ─▶ retrieve ─────�
 | `data/queries.jsonl` | 150 labelled queries: 90 `train_dev` (30 intents × English/Urdu/Roman Urdu) and 60 `test` (30 negative and edge cases N001–N030, 30 held-out Roman Urdu spelling variants SV001–SV030) |
 | `data/dev_negatives.jsonl` | 12 out-of-domain and nonsense queries used only to calibrate thresholds |
 
-Sources: [passport types](https://dgip.gov.pk/passport/types.php), [ordinary passport](https://dgip.gov.pk/passport/ordinary-passport.php), [FAQ](https://dgip.gov.pk/faq/faq.php), [online passport](https://www.dgip.gov.pk/eServices/online-passport.php), [application process](https://dgip.gov.pk/passport/process.php). Re-check these pages before relying on any answer.
+Sources: [passport types](https://dgip.gov.pk/passport/types.php), [ordinary passport](https://dgip.gov.pk/passport/ordinary-passport.php), [FAQ](https://dgip.gov.pk/faq/faq.php), [online passport](https://www.dgip.gov.pk/eServices/online-passport.php), [application process](https://dgip.gov.pk/passport/process.php).
 
 ## Run it locally
 
@@ -69,7 +70,7 @@ npm run eval:keyword # BM25 only, no download
 npm run build        # static export into out/
 ```
 
-`npm run eval` writes `public/data/eval-results.json`, `public/data/thresholds.json` (the calibrated thresholds the app uses) and `docs/EVALUATION.md`. Commit these after running it so the deployed Evaluation page matches.
+`npm run eval` writes `public/data/eval-results.json`, `public/data/thresholds.json` (the calibrated thresholds the app uses) and `docs/EVALUATION.md`.
 
 ## Evaluation protocol
 

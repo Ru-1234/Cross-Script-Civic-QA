@@ -1,0 +1,422 @@
+{
+  "F01": [
+    {
+      "qid": "F01_EN",
+      "query": "Who can get an ordinary Pakistani passport?"
+    },
+    {
+      "qid": "F01_UR",
+      "query": "پاکستانی عام پاسپورٹ کون حاصل کر سکتا ہے؟"
+    },
+    {
+      "qid": "F01_ROMAN_UR",
+      "query": "Pakistani ordinary passport kon hasil kar sakta hai?"
+    }
+  ],
+  "F02": [
+    {
+      "qid": "F02_EN",
+      "query": "What documents should an adult applicant bring for a Pakistani passport?"
+    },
+    {
+      "qid": "F02_UR",
+      "query": "بالغ درخواست گزار کو پاسپورٹ کے لیے کون سی دستاویزات لانی چاہئیں؟"
+    },
+    {
+      "qid": "F02_ROMAN_UR",
+      "query": "Adult passport applicant ko kon se documents lanay chahiye?"
+    }
+  ],
+  "F03": [
+    {
+      "qid": "F03_EN",
+      "query": "Do government employees need an NOC for a passport?"
+    },
+    {
+      "qid": "F03_UR",
+      "query": "کیا سرکاری ملازم کو پاسپورٹ کے لیے این او سی درکار ہے؟"
+    },
+    {
+      "qid": "F03_ROMAN_UR",
+      "query": "Kya government employee ko passport ke liye NOC chahiye?"
+    }
+  ],
+  "F04": [
+    {
+      "qid": "F04_EN",
+      "query": "What must a dual national bring when applying for a passport?"
+    },
+    {
+      "qid": "F04_UR",
+      "query": "دوہری شہریت رکھنے والے شخص کو پاسپورٹ درخواست کے وقت کیا لانا چاہیے؟"
+    },
+    {
+      "qid": "F04_ROMAN_UR",
+      "query": "Dual nationality walay applicant ko passport ke liye kya lana chahiye?"
+    }
+  ],
+  "F05": [
+    {
+      "qid": "F05_EN",
+      "query": "What is required if my passport has been lost?"
+    },
+    {
+      "qid": "F05_UR",
+      "query": "اگر میرا پاسپورٹ گم ہو جائے تو کیا درکار ہے؟"
+    },
+    {
+      "qid": "F05_ROMAN_UR",
+      "query": "Agar mera passport gum ho jaye to kya zaroori hai?"
+    }
+  ],
+  "F06": [
+    {
+      "qid": "F06_EN",
+      "query": "Which document is required for a passport applicant younger than ten?"
+    },
+    {
+      "qid": "F06_UR",
+      "query": "دس سال سے کم عمر بچے کے پاسپورٹ کے لیے کون سی دستاویز درکار ہے؟"
+    },
+    {
+      "qid": "F06_ROMAN_UR",
+      "query": "Das saal se chotay bachay ke passport ke liye konsa document chahiye?"
+    }
+  ],
+  "F07": [
+    {
+      "qid": "F07_EN",
+      "query": "What identity document is needed for a child aged ten or above?"
+    },
+    {
+      "qid": "F07_UR",
+      "query": "دس سال یا اس سے زیادہ عمر کے بچے کے لیے کون سی شناختی دستاویز چاہیے؟"
+    },
+    {
+      "qid": "F07_ROMAN_UR",
+      "query": "Das saal ya us se baray bachay ke liye konsi ID chahiye?"
+    }
+  ],
+  "F08": [
+    {
+      "qid": "F08_EN",
+      "query": "Which parent documents are listed for a minor passport application?"
+    },
+    {
+      "qid": "F08_UR",
+      "query": "نابالغ کے پاسپورٹ کے لیے والدین کی کون سی دستاویزات درج ہیں؟"
+    },
+    {
+      "qid": "F08_ROMAN_UR",
+      "query": "Minor passport ke liye parents ke kon se documents chahiye?"
+    }
+  ],
+  "F09": [
+    {
+      "qid": "F09_EN",
+      "query": "What papers are needed if a child's parents are divorced or separated?"
+    },
+    {
+      "qid": "F09_UR",
+      "query": "اگر بچے کے والدین میں طلاق یا علیحدگی ہو تو کون سے کاغذات چاہئیں؟"
+    },
+    {
+      "qid": "F09_ROMAN_UR",
+      "query": "Agar bachay ke parents divorced ya separated hon to kon se papers chahiye?"
+    }
+  ],
+  "F10": [
+    {
+      "qid": "F10_EN",
+      "query": "What document is listed if one parent of a minor has died?"
+    },
+    {
+      "qid": "F10_UR",
+      "query": "اگر نابالغ کے والدین میں سے ایک وفات پا چکا ہو تو کون سی دستاویز چاہیے؟"
+    },
+    {
+      "qid": "F10_ROMAN_UR",
+      "query": "Agar minor ka aik parent wafat kar chuka ho to konsa document chahiye?"
+    }
+  ],
+  "F11": [
+    {
+      "qid": "F11_EN",
+      "query": "What validity periods are available for an ordinary MRP?"
+    },
+    {
+      "qid": "F11_UR",
+      "query": "عام مشین ریڈایبل پاسپورٹ کی میعاد کے کیا اختیارات ہیں؟"
+    },
+    {
+      "qid": "F11_ROMAN_UR",
+      "query": "Ordinary MRP ki validity kitnay saal hoti hai?"
+    }
+  ],
+  "F12": [
+    {
+      "qid": "F12_EN",
+      "query": "Can a child under 15 get a ten-year passport?"
+    },
+    {
+      "qid": "F12_UR",
+      "query": "کیا پندرہ سال سے کم عمر بچے کو دس سال کا پاسپورٹ مل سکتا ہے؟"
+    },
+    {
+      "qid": "F12_ROMAN_UR",
+      "query": "Kya 15 saal se chotay bachay ko 10 saal ka passport mil sakta hai?"
+    }
+  ],
+  "F13": [
+    {
+      "qid": "F13_EN",
+      "query": "What processing time is listed for a normal MRP?"
+    },
+    {
+      "qid": "F13_UR",
+      "query": "نارمل ایم آر پی کی پراسیسنگ کے لیے کتنے دن درج ہیں؟"
+    },
+    {
+      "qid": "F13_ROMAN_UR",
+      "query": "Normal MRP ki processing mein kitnay working days lagtay hain?"
+    }
+  ],
+  "F14": [
+    {
+      "qid": "F14_EN",
+      "query": "How many working days are listed for urgent passport processing?"
+    },
+    {
+      "qid": "F14_UR",
+      "query": "ارجنٹ پاسپورٹ کی کارروائی میں کتنے کاروباری دن درج ہیں؟"
+    },
+    {
+      "qid": "F14_ROMAN_UR",
+      "query": "Urgent passport processing ke kitnay working days hain?"
+    }
+  ],
+  "F15": [
+    {
+      "qid": "F15_EN",
+      "query": "How long does Fast Track MRP processing take where available?"
+    },
+    {
+      "qid": "F15_UR",
+      "query": "جہاں فاسٹ ٹریک دستیاب ہو وہاں ایم آر پی کتنے دن میں تیار ہوتا ہے؟"
+    },
+    {
+      "qid": "F15_ROMAN_UR",
+      "query": "Jahan Fast Track ho wahan MRP kitnay din mein process hota hai?"
+    }
+  ],
+  "F16": [
+    {
+      "qid": "F16_EN",
+      "query": "Can I renew my passport before it expires?"
+    },
+    {
+      "qid": "F16_UR",
+      "query": "کیا میعاد ختم ہونے سے پہلے پاسپورٹ کی تجدید ہو سکتی ہے؟"
+    },
+    {
+      "qid": "F16_ROMAN_UR",
+      "query": "Kya passport expire honay se pehlay renew karwa sakta hoon?"
+    }
+  ],
+  "F17": [
+    {
+      "qid": "F17_EN",
+      "query": "Can Pakistanis living abroad renew a passport online?"
+    },
+    {
+      "qid": "F17_UR",
+      "query": "کیا بیرون ملک مقیم پاکستانی آن لائن پاسپورٹ کی تجدید کر سکتے ہیں؟"
+    },
+    {
+      "qid": "F17_ROMAN_UR",
+      "query": "Kya overseas Pakistani online passport renew kar saktay hain?"
+    }
+  ],
+  "F18": [
+    {
+      "qid": "F18_EN",
+      "query": "Who can use the online passport renewal category?"
+    },
+    {
+      "qid": "F18_UR",
+      "query": "آن لائن پاسپورٹ تجدید کی کیٹیگری کون استعمال کر سکتا ہے؟"
+    },
+    {
+      "qid": "F18_ROMAN_UR",
+      "query": "Online passport renewal category kis ke liye hai?"
+    }
+  ],
+  "F19": [
+    {
+      "qid": "F19_EN",
+      "query": "How can I pay the fee for an online passport application?"
+    },
+    {
+      "qid": "F19_UR",
+      "query": "آن لائن پاسپورٹ درخواست کی فیس کیسے ادا کی جا سکتی ہے؟"
+    },
+    {
+      "qid": "F19_ROMAN_UR",
+      "query": "Online passport application ki fee kesay pay hoti hai?"
+    }
+  ],
+  "F20": [
+    {
+      "qid": "F20_EN",
+      "query": "Can an online passport fee be refunded or transferred?"
+    },
+    {
+      "qid": "F20_UR",
+      "query": "کیا آن لائن پاسپورٹ فیس واپس یا دوسرے شخص کو منتقل ہو سکتی ہے؟"
+    },
+    {
+      "qid": "F20_ROMAN_UR",
+      "query": "Kya online passport fee refund ya transfer ho sakti hai?"
+    }
+  ],
+  "F21": [
+    {
+      "qid": "F21_EN",
+      "query": "What happens at the passport office after arrival?"
+    },
+    {
+      "qid": "F21_UR",
+      "query": "پاسپورٹ دفتر پہنچنے کے بعد کون سے مراحل ہوتے ہیں؟"
+    },
+    {
+      "qid": "F21_ROMAN_UR",
+      "query": "Passport office pohanch kar kon se steps hotay hain?"
+    }
+  ],
+  "F22": [
+    {
+      "qid": "F22_EN",
+      "query": "Are fingerprints taken during the passport application process?"
+    },
+    {
+      "qid": "F22_UR",
+      "query": "کیا پاسپورٹ درخواست میں فنگر پرنٹس لیے جاتے ہیں؟"
+    },
+    {
+      "qid": "F22_ROMAN_UR",
+      "query": "Passport apply kartay waqt fingerprints liye jatay hain?"
+    }
+  ],
+  "F23": [
+    {
+      "qid": "F23_EN",
+      "query": "Does the passport process include verification and an interview?"
+    },
+    {
+      "qid": "F23_UR",
+      "query": "کیا پاسپورٹ کے عمل میں ریکارڈ کی تصدیق اور انٹرویو شامل ہیں؟"
+    },
+    {
+      "qid": "F23_ROMAN_UR",
+      "query": "Kya passport process mein verification aur interview hota hai?"
+    }
+  ],
+  "F24": [
+    {
+      "qid": "F24_EN",
+      "query": "Must I apply at the passport office linked to my CNIC address?"
+    },
+    {
+      "qid": "F24_UR",
+      "query": "کیا مجھے اپنے شناختی کارڈ کے پتے والے دفتر میں ہی درخواست دینی ہوگی؟"
+    },
+    {
+      "qid": "F24_ROMAN_UR",
+      "query": "Kya CNIC address walay passport office mein hi apply karna zaroori hai?"
+    }
+  ],
+  "F25": [
+    {
+      "qid": "F25_EN",
+      "query": "What main passport types does DGI&P list?"
+    },
+    {
+      "qid": "F25_UR",
+      "query": "DGI&P پاسپورٹ کی کون سی بڑی اقسام بتاتا ہے؟"
+    },
+    {
+      "qid": "F25_ROMAN_UR",
+      "query": "DGI&P passport ki konsi main types batata hai?"
+    }
+  ],
+  "F26": [
+    {
+      "qid": "F26_EN",
+      "query": "Are first and last names required for an e-Passport application at an RPO?"
+    },
+    {
+      "qid": "F26_UR",
+      "query": "کیا آر پی او میں ای پاسپورٹ کے لیے پہلا اور آخری نام لازمی ہے؟"
+    },
+    {
+      "qid": "F26_ROMAN_UR",
+      "query": "E-passport ke liye first aur last name zaroori hain?"
+    }
+  ],
+  "F27": [
+    {
+      "qid": "F27_EN",
+      "query": "Is Fast Track delivery available for e-Passports?"
+    },
+    {
+      "qid": "F27_UR",
+      "query": "کیا ای پاسپورٹ کے لیے فاسٹ ٹریک سروس دستیاب ہے؟"
+    },
+    {
+      "qid": "F27_ROMAN_UR",
+      "query": "Kya e-passport ki Fast Track delivery hoti hai?"
+    }
+  ],
+  "F28": [
+    {
+      "qid": "F28_EN",
+      "query": "What can I do if all pages in my passport are used?"
+    },
+    {
+      "qid": "F28_UR",
+      "query": "اگر میرے پاسپورٹ کے تمام صفحات استعمال ہو جائیں تو کیا کروں؟"
+    },
+    {
+      "qid": "F28_ROMAN_UR",
+      "query": "Agar passport ke pages khatam ho jayen to kya karna chahiye?"
+    }
+  ],
+  "F29": [
+    {
+      "qid": "F29_EN",
+      "query": "What should I do before applying to change my name on a passport?"
+    },
+    {
+      "qid": "F29_UR",
+      "query": "پاسپورٹ پر نام تبدیل کرنے سے پہلے کیا کرنا چاہیے؟"
+    },
+    {
+      "qid": "F29_ROMAN_UR",
+      "query": "Passport par naam change karwanay se pehlay kya karoon?"
+    }
+  ],
+  "F30": [
+    {
+      "qid": "F30_EN",
+      "query": "Can my child be added to my machine-readable passport?"
+    },
+    {
+      "qid": "F30_UR",
+      "query": "کیا بچے کا نام میرے مشین ریڈایبل پاسپورٹ پر شامل ہو سکتا ہے؟"
+    },
+    {
+      "qid": "F30_ROMAN_UR",
+      "query": "Kya bachay ka naam parent ke MRP mein add ho sakta hai?"
+    }
+  ]
+}

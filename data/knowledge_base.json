@@ -1,0 +1,224 @@
+{
+  "name": "DGI&P passport services knowledge base",
+  "description": "Curated evidence passages from official Directorate General of Immigration & Passports (DGI&P) pages. Each passage keeps its document id, source URL and a passage-level id so every answer can be traced back to the page it came from.",
+  "accessed": "Passages are concise excerpts of the cited pages; re-check each source page before relying on it.",
+  "documents": [
+    { "doc_id": "DGIP-TYPES", "title": "Passport types", "url": "https://dgip.gov.pk/passport/types.php" },
+    { "doc_id": "DGIP-ORD", "title": "Ordinary passport", "url": "https://dgip.gov.pk/passport/ordinary-passport.php" },
+    { "doc_id": "DGIP-FAQ", "title": "Frequently asked questions", "url": "https://dgip.gov.pk/faq/faq.php" },
+    { "doc_id": "DGIP-ONLINE", "title": "Online passport e-service", "url": "https://www.dgip.gov.pk/eServices/online-passport.php" },
+    { "doc_id": "DGIP-PROCESS", "title": "Passport application process", "url": "https://dgip.gov.pk/passport/process.php" }
+  ],
+  "passages": [
+    {
+      "id": "F01", "doc_id": "DGIP-TYPES", "topic": "passport_eligibility", "title": "Who can get an ordinary passport",
+      "evidence_en": "Ordinary Passport is issued to all Citizens of Pakistan for travel abroad, subject to completion of all codal formalities.",
+      "evidence_ur": "Ordinary Passport پاکستانی شہریوں کو بیرونِ ملک سفر کے لیے مقررہ کارروائی مکمل کرنے کے بعد جاری کیا جاتا ہے۔",
+      "answer_en": "An ordinary passport is issued to Pakistani citizens subject to completion of the required formalities.",
+      "answer_ur": "عام پاسپورٹ پاکستانی شہریوں کو مقررہ شرائط اور کارروائی مکمل کرنے کے بعد جاری کیا جاتا ہے۔"
+    },
+    {
+      "id": "F02", "doc_id": "DGIP-ORD", "topic": "adult_documents", "title": "Documents for adult applicants (18+)",
+      "evidence_en": "For ages 18 & above: Original Valid CNIC/NICOP with a photocopy; Previous Passport in original with its photocopy, (if issued).",
+      "evidence_ur": "18 سال یا اس سے زیادہ عمر کے لیے اصل مؤثر CNIC/NICOP اور فوٹو کاپی؛ اگر پہلے جاری ہوا ہو تو اصل سابقہ پاسپورٹ اور اس کی فوٹو کاپی۔",
+      "answer_en": "Applicants aged 18 or above should bring an original valid CNIC/NICOP and a photocopy. If previously issued, bring the previous passport and a photocopy. Additional documents may apply to specific cases.",
+      "answer_ur": "18 سال یا اس سے زیادہ عمر کے درخواست گزار اصل مؤثر CNIC/NICOP اور اس کی فوٹو کاپی لائیں۔ اگر پہلے پاسپورٹ جاری ہوا تھا تو اصل سابقہ پاسپورٹ اور اس کی فوٹو کاپی بھی ساتھ لائیں۔ مخصوص حالات میں اضافی دستاویزات درکار ہو سکتی ہیں۔"
+    },
+    {
+      "id": "F03", "doc_id": "DGIP-ORD", "topic": "government_employee_noc", "title": "NOC for government employees",
+      "evidence_en": "NOC (No Objection Certificate) from the concerned department in case of government, semi-government or autonomous body employees.",
+      "evidence_ur": "سرکاری، نیم سرکاری یا خودمختار ادارے کے ملازمین کے لیے متعلقہ محکمے کا NOC درکار ہے۔",
+      "answer_en": "Government, semi-government, or autonomous-body employees should provide an NOC from their concerned department.",
+      "answer_ur": "سرکاری، نیم سرکاری یا خودمختار ادارے کے ملازم اپنے متعلقہ محکمے سے عدم اعتراض سرٹیفکیٹ (NOC) فراہم کریں۔"
+    },
+    {
+      "id": "F04", "doc_id": "DGIP-ORD", "topic": "dual_nationality", "title": "Dual nationals",
+      "evidence_en": "Foreign Passport along with its photocopy, (for Dual-Nationals only). Applicants holding Dual Nationality should bring Foreign Passport in original and its photocopy and declare the same in their passport declaration form.",
+      "evidence_ur": "دوہری شہریت رکھنے والے درخواست گزار اصل غیر ملکی پاسپورٹ اور اس کی فوٹو کاپی لائیں اور پاسپورٹ ڈیکلریشن فارم میں اس کا اندراج کریں۔",
+      "answer_en": "Dual nationals should bring their foreign passport and a photocopy and declare the dual nationality as required.",
+      "answer_ur": "دوہری شہریت رکھنے والے افراد اپنا غیر ملکی پاسپورٹ اور اس کی فوٹو کاپی ساتھ لائیں اور مطلوبہ فارم میں دوہری شہریت ظاہر کریں۔"
+    },
+    {
+      "id": "F05", "doc_id": "DGIP-ORD", "topic": "lost_passport", "title": "Lost passport",
+      "evidence_en": "In case of a Lost passport, bring a Lost passport Police report mentioning the previous passport number.",
+      "evidence_ur": "گم شدہ پاسپورٹ کی صورت میں پولیس رپورٹ لائیں جس میں سابقہ پاسپورٹ نمبر درج ہو۔",
+      "answer_en": "For a lost passport, the applicant should bring a police report about the lost passport that mentions the previous passport number.",
+      "answer_ur": "پاسپورٹ گم ہونے کی صورت میں پولیس رپورٹ ساتھ لائیں جس میں سابقہ پاسپورٹ نمبر درج ہو۔"
+    },
+    {
+      "id": "F06", "doc_id": "DGIP-ORD", "topic": "minor_under10", "title": "Children under 10",
+      "evidence_en": "For minors below 10 years of age must submit either an Original Child Registration Certificate (CRC / Form'B') OR a Family Registration Certificate (FRC), along with one photocopy.",
+      "evidence_ur": "10 سال سے کم عمر بچوں کے لیے اصل CRC/Form-B یا FRC میں سے ایک دستاویز اور اس کی فوٹو کاپی درکار ہے۔",
+      "answer_en": "For a child under 10, the listed document is an original CRC/Form-B or Family Registration Certificate (FRC), with a photocopy.",
+      "answer_ur": "10 سال سے کم عمر بچے کے لیے اصل CRC/Form-B یا فیملی رجسٹریشن سرٹیفکیٹ (FRC) اور اس کی فوٹو کاپی درج ہے۔"
+    },
+    {
+      "id": "F07", "doc_id": "DGIP-ORD", "topic": "minor_10plus", "title": "Children aged 10 and above",
+      "evidence_en": "For minors aged 10 and above must provide either an Original Updated Child Registration Certificate (CRC) containing (fingerprints and photograph) OR a Juvenile Card, along with one photocopy.",
+      "evidence_ur": "10 سال یا اس سے زیادہ عمر کے نابالغ کے لیے فنگر پرنٹس اور تصویر والا اپ ڈیٹ شدہ CRC یا جووینائل کارڈ اور ایک فوٹو کاپی درکار ہے۔",
+      "answer_en": "For minors aged 10 and above, the listed options are an updated CRC containing fingerprints and photograph, or a Juvenile Card, with a photocopy.",
+      "answer_ur": "10 سال یا اس سے زیادہ عمر کے نابالغ کے لیے فنگر پرنٹس اور تصویر والا اپ ڈیٹ شدہ CRC یا جووینائل کارڈ اور اس کی فوٹو کاپی درج ہے۔"
+    },
+    {
+      "id": "F08", "doc_id": "DGIP-ORD", "topic": "minor_parent_documents", "title": "Parent documents for a minor",
+      "evidence_en": "Original valid CNICs or Passports of both Parents along with photocopies. A minor ... shall be accompanied by either of the parents or legal guardian, appointed by the court of law.",
+      "evidence_ur": "دونوں والدین کے اصل مؤثر CNIC یا پاسپورٹ اور فوٹو کاپیاں؛ نابالغ کے ساتھ والدین میں سے کوئی ایک یا عدالت کا مقرر کردہ سرپرست ہو۔",
+      "answer_en": "The listed minor-passport requirements include original valid CNICs or passports of both parents, with photocopies. The child must be accompanied by a parent or court-appointed legal guardian.",
+      "answer_ur": "نابالغ کے پاسپورٹ کے لیے دونوں والدین کے اصل مؤثر CNIC یا پاسپورٹ اور فوٹو کاپیاں درج ہیں۔ بچے کے ساتھ والدین میں سے کوئی ایک یا عدالت کا مقرر کردہ قانونی سرپرست ہونا چاہیے۔"
+    },
+    {
+      "id": "F09", "doc_id": "DGIP-ORD", "topic": "minor_divorce_custody", "title": "Separated or divorced parents",
+      "evidence_en": "In case parents are separated/divorced, bring custody papers granted by the Court of Law. ... Explicit permission will be required ... in the shape of the other parent's physical presence, or through his/her consent on duly attested non-judicial stamp paper.",
+      "evidence_ur": "والدین کی علیحدگی یا طلاق کی صورت میں عدالت کے تحویل کے کاغذات لائیں؛ بعض صورتوں میں دوسرے والدین کی واضح اجازت بھی درکار ہے۔",
+      "answer_en": "For separated or divorced parents, custody papers issued by the court are listed. Consent requirements may also apply depending on who submits the application.",
+      "answer_ur": "علیحدہ یا طلاق یافتہ والدین کی صورت میں عدالت کے جاری کردہ تحویل کے کاغذات درج ہیں۔ درخواست کون جمع کراتا ہے، اس کے مطابق دوسرے والدین کی اجازت بھی درکار ہو سکتی ہے۔"
+    },
+    {
+      "id": "F10", "doc_id": "DGIP-ORD", "topic": "minor_deceased_parent", "title": "A parent has died",
+      "evidence_en": "In case either of the parent is deceased, his/her original Death Certificate along with a photocopy.",
+      "evidence_ur": "والدین میں سے کسی کی وفات کی صورت میں اصل ڈیتھ سرٹیفکیٹ اور فوٹو کاپی درکار ہے۔",
+      "answer_en": "If either parent is deceased, the listed requirement includes the original death certificate and a photocopy.",
+      "answer_ur": "اگر والدین میں سے کوئی وفات پا چکا ہو تو اصل ڈیتھ سرٹیفکیٹ اور اس کی فوٹو کاپی درج شدہ دستاویزات میں شامل ہے۔"
+    },
+    {
+      "id": "F11", "doc_id": "DGIP-ORD", "topic": "validity_options", "title": "MRP validity options",
+      "evidence_en": "The Directorate General of Immigration & Passports will issue the Machine Readable Passport (MRP) ... valid for: Five years; Ten years.",
+      "evidence_ur": "مشین ریڈایبل پاسپورٹ پانچ یا دس سال کی میعاد کے لیے جاری کیا جاتا ہے۔",
+      "answer_en": "The ordinary machine-readable passport validity options listed by DGI&P are five years and ten years, subject to applicable rules.",
+      "answer_ur": "DGI&P کے مطابق عام مشین ریڈایبل پاسپورٹ کے لیے پانچ اور دس سال کی میعاد کے اختیارات درج ہیں، متعلقہ قواعد کے تابع۔"
+    },
+    {
+      "id": "F12", "doc_id": "DGIP-ORD", "topic": "minor_validity", "title": "Validity for children under 15",
+      "evidence_en": "Children under 15 years of age will be issued Passport having 05 years validity only.",
+      "evidence_ur": "15 سال سے کم عمر بچوں کو صرف پانچ سال کی میعاد والا پاسپورٹ جاری ہوگا۔",
+      "answer_en": "Children under 15 years of age are issued passports with five-year validity only, according to the DGI&P page.",
+      "answer_ur": "DGI&P کے صفحے کے مطابق 15 سال سے کم عمر بچوں کو صرف پانچ سال کی میعاد والا پاسپورٹ جاری کیا جاتا ہے۔"
+    },
+    {
+      "id": "F13", "doc_id": "DGIP-ORD", "topic": "normal_processing", "title": "Normal processing time",
+      "evidence_en": "Normal — 21 working days. The delivery time taken by the courier company is not included in the above-mentioned time frame.",
+      "evidence_ur": "نارمل: 21 کاروباری دن؛ کوریئر کمپنی کی ترسیل کا وقت اس مدت میں شامل نہیں۔",
+      "answer_en": "The DGI&P page lists 21 working days for normal MRP processing after successful processing; courier delivery time is excluded from the stated timeframe.",
+      "answer_ur": "DGI&P کے صفحے پر نارمل MRP کی کارروائی کے لیے کامیاب پراسیسنگ کے بعد 21 کاروباری دن درج ہیں؛ کوریئر کی ترسیل کا وقت اس مدت میں شامل نہیں۔"
+    },
+    {
+      "id": "F14", "doc_id": "DGIP-ORD", "topic": "urgent_processing", "title": "Urgent processing time",
+      "evidence_en": "Urgent — 5 working days. The delivery time taken by the courier company is not included in the above-mentioned time frame.",
+      "evidence_ur": "ارجنٹ: 5 کاروباری دن؛ کوریئر کی ترسیل کا وقت اس مدت میں شامل نہیں۔",
+      "answer_en": "The DGI&P page lists five working days for urgent MRP processing; courier delivery time is excluded.",
+      "answer_ur": "DGI&P کے صفحے پر ارجنٹ MRP کی کارروائی کے لیے پانچ کاروباری دن درج ہیں؛ کوریئر کی ترسیل کا وقت اس مدت میں شامل نہیں۔"
+    },
+    {
+      "id": "F15", "doc_id": "DGIP-ORD", "topic": "fast_track_processing", "title": "Fast Track processing time",
+      "evidence_en": "Fast Track (available in 47 cities) — 2 working days. Courier delivery time is not included.",
+      "evidence_ur": "فاسٹ ٹریک (47 شہروں میں دستیاب درج ہے): 2 کاروباری دن؛ کوریئر کا وقت شامل نہیں۔",
+      "answer_en": "The DGI&P page lists two working days for Fast Track MRP processing in the cities where the service is available; courier delivery time is excluded.",
+      "answer_ur": "DGI&P کے صفحے پر جہاں فاسٹ ٹریک سروس دستیاب ہے وہاں MRP کے لیے دو کاروباری دن درج ہیں؛ کوریئر کی ترسیل کا وقت اس مدت میں شامل نہیں۔"
+    },
+    {
+      "id": "F16", "doc_id": "DGIP-ORD", "topic": "renew_before_expiry", "title": "Renewing before expiry",
+      "evidence_en": "There is no restriction for renewal of passport before its expiry ... a statement mentioning the reason for obtaining a new passport before its expiry may be obtained.",
+      "evidence_ur": "پاسپورٹ کی میعاد ختم ہونے سے پہلے تجدید پر پابندی نہیں؛ جلد نیا پاسپورٹ لینے کی وجہ کا بیان مانگا جا سکتا ہے۔",
+      "answer_en": "DGI&P states there is no restriction on applying for renewal before expiry; a reason for obtaining a new passport before expiry may be requested.",
+      "answer_ur": "DGI&P کے مطابق میعاد ختم ہونے سے پہلے تجدید کی درخواست دینے پر پابندی نہیں؛ تاہم جلد نیا پاسپورٹ لینے کی وجہ پوچھی جا سکتی ہے۔"
+    },
+    {
+      "id": "F17", "doc_id": "DGIP-ORD", "topic": "online_renewal", "title": "Online renewal (inland and overseas)",
+      "evidence_en": "Online Passport Renewal Service is available for both Inland & Overseas Pakistanis.",
+      "evidence_ur": "آن لائن پاسپورٹ تجدید کی سہولت پاکستان کے اندر اور بیرونِ ملک مقیم پاکستانیوں دونوں کے لیے دستیاب ہے۔",
+      "answer_en": "DGI&P states that online passport renewal is available for both inland and overseas Pakistanis, subject to the portal's category requirements.",
+      "answer_ur": "DGI&P کے مطابق پاکستان کے اندر اور بیرونِ ملک مقیم پاکستانیوں کے لیے آن لائن پاسپورٹ تجدید دستیاب ہے، پورٹل کی متعلقہ شرائط کے تابع۔"
+    },
+    {
+      "id": "F18", "doc_id": "DGIP-FAQ", "topic": "online_renewal_eligibility", "title": "Who can use online renewal",
+      "evidence_en": "Applicant can apply through Online Portal in the 'renewal category' ... having the same particulars as per previous passport and NADRA record and the previous passport is available with the applicant with validity up to one year or expired.",
+      "evidence_ur": "آن لائن تجدید کی کیٹیگری میں سابقہ پاسپورٹ اور نادرا ریکارڈ کی تفصیلات یکساں ہوں اور سابقہ پاسپورٹ موجود ہو جس کی میعاد ایک سال یا اس سے کم باقی ہو یا ختم ہو چکی ہو۔",
+      "answer_en": "The online portal describes renewal for applicants whose particulars match the previous passport and NADRA record, and whose previous passport is available and has up to one year of validity remaining or is expired. Check the portal for current category rules.",
+      "answer_ur": "آن لائن پورٹل کے مطابق تجدید کی یہ کیٹیگری ان درخواست گزاروں کے لیے ہے جن کی تفصیلات سابقہ پاسپورٹ اور نادرا ریکارڈ سے مطابقت رکھتی ہوں، اور سابقہ پاسپورٹ موجود ہو جس کی میعاد ایک سال یا اس سے کم باقی ہو یا ختم ہو چکی ہو۔ تازہ شرائط پورٹل سے دیکھیں۔"
+    },
+    {
+      "id": "F19", "doc_id": "DGIP-ONLINE", "topic": "online_fee_payment", "title": "Paying the online fee",
+      "evidence_en": "The mode of payment of fee is a credit card or debit card, once all application requirements are completed and reviewed.",
+      "evidence_ur": "درخواست کی تمام ضروریات مکمل اور جانچنے کے بعد کریڈٹ یا ڈیبٹ کارڈ سے فیس ادا کی جاتی ہے۔",
+      "answer_en": "The online passport application portal says the fee can be paid by credit or debit card after requirements are completed and reviewed.",
+      "answer_ur": "آن لائن پاسپورٹ پورٹل کے مطابق مطلوبہ معلومات مکمل اور جانچنے کے بعد کریڈٹ یا ڈیبٹ کارڈ سے فیس ادا کی جا سکتی ہے۔"
+    },
+    {
+      "id": "F20", "doc_id": "DGIP-ONLINE", "topic": "online_fee_refund", "title": "Refunds and transfers of the online fee",
+      "evidence_en": "The online passport fee once paid is not refundable / transferable (from one person to another person).",
+      "evidence_ur": "آن لائن پاسپورٹ فیس ادا ہونے کے بعد ناقابلِ واپسی اور ایک شخص سے دوسرے کو ناقابلِ منتقلی ہے۔",
+      "answer_en": "DGI&P states that an online passport fee once paid is not refundable or transferable from one person to another.",
+      "answer_ur": "DGI&P کے مطابق آن لائن پاسپورٹ فیس ادا ہونے کے بعد واپس نہیں کی جاتی اور نہ ہی ایک شخص سے دوسرے شخص کو منتقل کی جا سکتی ہے۔"
+    },
+    {
+      "id": "F21", "doc_id": "DGIP-PROCESS", "topic": "application_process_photo", "title": "At the office: photo and token",
+      "evidence_en": "Capturing of Photograph + Token Issuance with QR Code.",
+      "evidence_ur": "تصویر لینا اور QR کوڈ کے ساتھ ٹوکن جاری کرنا۔",
+      "answer_en": "The in-office process includes photograph capture and token issuance with a QR code.",
+      "answer_ur": "پاسپورٹ دفتر کے عمل میں تصویر لینا اور QR کوڈ کے ساتھ ٹوکن جاری کرنا شامل ہے۔"
+    },
+    {
+      "id": "F22", "doc_id": "DGIP-PROCESS", "topic": "application_process_biometrics", "title": "At the office: fingerprints",
+      "evidence_en": "Biometrics/Finger Prints capture.",
+      "evidence_ur": "بایومیٹرکس یا فنگر پرنٹس لینا۔",
+      "answer_en": "The in-office passport process includes biometric or fingerprint capture.",
+      "answer_ur": "پاسپورٹ دفتر کے عمل میں بایومیٹرکس یا فنگر پرنٹس لینا شامل ہے۔"
+    },
+    {
+      "id": "F23", "doc_id": "DGIP-PROCESS", "topic": "application_process_interview", "title": "At the office: verification and interview",
+      "evidence_en": "Verification as per Office Record (ECL/BL); Interview and Decision by Assistant Director.",
+      "evidence_ur": "دفتری ریکارڈ کے مطابق تصدیق (ECL/BL)؛ اسسٹنٹ ڈائریکٹر کا انٹرویو اور فیصلہ۔",
+      "answer_en": "The published process includes verification against office records and an interview/decision by an Assistant Director.",
+      "answer_ur": "شائع شدہ عمل میں دفتری ریکارڈ کے مطابق تصدیق اور اسسٹنٹ ڈائریکٹر کا انٹرویو/فیصلہ شامل ہے۔"
+    },
+    {
+      "id": "F24", "doc_id": "DGIP-ORD", "topic": "jurisdiction", "title": "Which office you can apply at",
+      "evidence_en": "Every Citizen of Pakistan may apply for Passport Services from any Passport Office irrespective of their address recorded in the CNIC / NICOP / CRC.",
+      "evidence_ur": "ہر پاکستانی شہری CNIC/NICOP/CRC پر درج پتے سے قطع نظر کسی بھی پاسپورٹ دفتر میں پاسپورٹ سروس کے لیے درخواست دے سکتا ہے۔",
+      "answer_en": "DGI&P states that Pakistani citizens may apply at any passport office regardless of the address recorded on CNIC/NICOP/CRC, subject to applicable rules.",
+      "answer_ur": "DGI&P کے مطابق پاکستانی شہری CNIC/NICOP/CRC پر درج پتے سے قطع نظر کسی بھی پاسپورٹ دفتر میں درخواست دے سکتے ہیں، متعلقہ قواعد کے تابع۔"
+    },
+    {
+      "id": "F25", "doc_id": "DGIP-TYPES", "topic": "passport_types", "title": "Passport types",
+      "evidence_en": "Passports are issued in two major types: Machine-Readable Passport (MRP); e-Passport. Ordinary Passport, Official Passport, Diplomatic Passport, Emergency Travel Document.",
+      "evidence_ur": "پاسپورٹ کی دو بڑی اقسام MRP اور ای پاسپورٹ ہیں؛ عام، سرکاری، سفارتی پاسپورٹ اور ایمرجنسی ٹریول ڈاکیومنٹ بھی درج ہیں۔",
+      "answer_en": "DGI&P lists Machine-Readable Passport (MRP) and e-Passport as two major passport types; ordinary, official, diplomatic, and emergency travel document are listed categories/types under its overview.",
+      "answer_ur": "DGI&P دو بڑی اقسام مشین ریڈایبل پاسپورٹ (MRP) اور ای پاسپورٹ بتاتا ہے؛ اس کے تعارف میں عام، سرکاری، سفارتی پاسپورٹ اور ایمرجنسی ٹریول ڈاکیومنٹ بھی درج ہیں۔"
+    },
+    {
+      "id": "F26", "doc_id": "DGIP-ORD", "topic": "first_name_epassport", "title": "Names required for an e-Passport",
+      "evidence_en": "The following conditions are mandatory for applying the e-Passport at RPOs: First Name and Last Name are Required.",
+      "evidence_ur": "ریجنل پاسپورٹ دفتر میں ای پاسپورٹ کے لیے پہلا نام اور آخری نام لازمی ہیں۔",
+      "answer_en": "For e-Passport applications at Regional Passport Offices, DGI&P lists first name and last name as required fields.",
+      "answer_ur": "ریجنل پاسپورٹ دفتر میں ای پاسپورٹ درخواست کے لیے DGI&P کے مطابق پہلا نام اور آخری نام لازمی ہیں۔"
+    },
+    {
+      "id": "F27", "doc_id": "DGIP-ORD", "topic": "e_passport_fast_track", "title": "Fast Track and e-Passports",
+      "evidence_en": "Fast Track Service, is not available for e-Passport Delivery.",
+      "evidence_ur": "ای پاسپورٹ کی ترسیل کے لیے فاسٹ ٹریک سروس دستیاب نہیں۔",
+      "answer_en": "DGI&P states that Fast Track service is not available for e-Passport delivery.",
+      "answer_ur": "DGI&P کے مطابق ای پاسپورٹ کی ترسیل کے لیے فاسٹ ٹریک سروس دستیاب نہیں۔"
+    },
+    {
+      "id": "F28", "doc_id": "DGIP-ORD", "topic": "exhausted_pages", "title": "All pages used",
+      "evidence_en": "If ... pages are exhausted then you can apply for a fresh passport. You have the choice to choose 36 pages, 72 pages and 100 pages ... extra fee for 72 pages passport and 100 pages passport.",
+      "evidence_ur": "صفحات ختم ہونے پر نئے پاسپورٹ کے لیے درخواست دی جا سکتی ہے؛ 36، 72 یا 100 صفحات کے انتخاب موجود ہیں اور 72/100 صفحات کی فیس زیادہ ہے۔",
+      "answer_en": "If passport pages are exhausted, DGI&P says an applicant may apply for a fresh passport and choose among 36, 72, or 100 pages, with higher fees for 72- and 100-page options.",
+      "answer_ur": "اگر پاسپورٹ کے صفحات ختم ہو جائیں تو DGI&P کے مطابق نیا پاسپورٹ درخواست کیا جا سکتا ہے؛ 36، 72 یا 100 صفحات کا انتخاب کیا جا سکتا ہے، جبکہ 72 اور 100 صفحات کے لیے زیادہ فیس ہے۔"
+    },
+    {
+      "id": "F29", "doc_id": "DGIP-ORD", "topic": "name_change", "title": "Changing name or date of birth",
+      "evidence_en": "The applicant can apply for a passport to modify his/her name, father name, date of birth etc. For it, he has to get his CNIC/NICOP revise/modify first.",
+      "evidence_ur": "نام، والد کے نام یا تاریخِ پیدائش میں تبدیلی کے لیے پہلے CNIC/NICOP میں ترمیم کروانا ضروری ہے۔",
+      "answer_en": "For changes to name, father's name, or date of birth, DGI&P says the applicant should first revise or modify the CNIC/NICOP and then apply with the required documents.",
+      "answer_ur": "نام، والد کے نام یا تاریخِ پیدائش میں تبدیلی کے لیے DGI&P کے مطابق پہلے CNIC/NICOP میں ترمیم کروائیں، پھر مطلوبہ دستاویزات کے ساتھ درخواست دیں۔"
+    },
+    {
+      "id": "F30", "doc_id": "DGIP-ORD", "topic": "separate_passport", "title": "Every applicant gets a separate passport",
+      "evidence_en": "A separate passport will be issued to each and every applicant irrespective of age. All sorts of endorsements, including names of children on parent’s passports are not allowed in the machine-readable passport.",
+      "evidence_ur": "ہر درخواست گزار کو عمر سے قطع نظر الگ پاسپورٹ جاری ہوگا؛ بچوں کے نام والدین کے مشین ریڈایبل پاسپورٹ پر درج نہیں کیے جاتے۔",
+      "answer_en": "DGI&P states that a separate passport is issued to every applicant regardless of age; children cannot be endorsed on a parent's machine-readable passport.",
+      "answer_ur": "DGI&P کے مطابق عمر سے قطع نظر ہر درخواست گزار کو الگ پاسپورٹ جاری ہوتا ہے؛ بچوں کے نام والدین کے مشین ریڈایبل پاسپورٹ پر درج نہیں کیے جاتے۔"
+    }
+  ]
+}

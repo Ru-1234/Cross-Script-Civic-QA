@@ -1,0 +1,12 @@
+{"qid":"DN01","split":"dev_negative","language":"en","query":"What is the best biryani recipe?","topic":"out_of_domain","answerable":false}
+{"qid":"DN02","split":"dev_negative","language":"en","query":"How do I configure OSPF on a Cisco router?","topic":"out_of_domain","answerable":false}
+{"qid":"DN03","split":"dev_negative","language":"roman_ur","query":"Lahore se Karachi train ka kiraya kya hai?","topic":"out_of_domain","answerable":false}
+{"qid":"DN04","split":"dev_negative","language":"roman_ur","query":"Aaj dollar ka rate kya hai?","topic":"out_of_domain","answerable":false}
+{"qid":"DN05","split":"dev_negative","language":"ur","query":"بجلی کا بل آن لائن کیسے چیک کریں؟","topic":"out_of_domain","answerable":false}
+{"qid":"DN06","split":"dev_negative","language":"ur","query":"کرکٹ میچ کب شروع ہوگا؟","topic":"out_of_domain","answerable":false}
+{"qid":"DN07","split":"dev_negative","language":"en","query":"asdkjh qwe zzxv plmokn","topic":"no_semantic_relevance","answerable":false}
+{"qid":"DN08","split":"dev_negative","language":"roman_ur","query":"blah blah kuch bhi","topic":"no_semantic_relevance","answerable":false}
+{"qid":"DN09","split":"dev_negative","language":"en","query":"Recommend a good laptop for university students.","topic":"out_of_domain","answerable":false}
+{"qid":"DN10","split":"dev_negative","language":"ur","query":"موسم کیسا رہے گا؟","topic":"out_of_domain","answerable":false}
+{"qid":"DN11","split":"dev_negative","language":"en","query":"How do I apply for a driving licence in Punjab?","topic":"out_of_domain","answerable":false}
+{"qid":"DN12","split":"dev_negative","language":"roman_ur","query":"University admission ki last date kab hai?","topic":"out_of_domain","answerable":false}

@@ -78,7 +78,7 @@ npm run build        # static export into out/
 3. **Cross-script consistency.** For each of the 30 training intents, checks whether the English, Urdu and Roman Urdu versions retrieve the same top passage, using an index without expansion.
 4. **Citation support** is measured automatically: an answered query counts as supported when the cited passage is the gold passage for that query.
 
-The request rules were written for categories of requests (personal status, fees, injection, …), not tuned to individual test queries. Still, some N-series test queries are close to typical examples of those categories, so treat the negative-case results as partly in-sample for the rules layer. See `docs/EVALUATION.md` for the latest numbers and failure cases.
+The request rules were written for categories of requests (personal status, fees, injection, …), not tuned to individual test queries. Still, some N-series test queries are close to typical examples of those categories, so treat the negative-case results as partly in-sample for the rules layer. See `docs/EVALUATION.md` for the latest numbers and failure cases, and [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) for what the failures mean and the limits of the evaluation.
 
 ## Limitations
 

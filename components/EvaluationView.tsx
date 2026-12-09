@@ -38,6 +38,7 @@ export function EvaluationView() {
   const bestMrr = best((m) => r.results[m].retrieval.mrr_at_5);
   const bestCit = best((m) => r.results[m].citation_support.rate);
   const bestAbs = best((m) => r.results[m].abstention.accuracy);
+  const bestRes = best((m) => r.results[m].resolved?.rate ?? 0);
 
   return (
     <Shell>
@@ -52,6 +53,18 @@ export function EvaluationView() {
         {r.environment.embedding_model ? ` with ${r.environment.embedding_model}` : ", keyword retrieval only"}.{" "}
         <a className="text-green underline underline-offset-4" href="/data/eval-results.json">Download the raw results (JSON)</a>
       </p>
+      <p className="mt-2 max-w-[70ch] text-sm text-muted">
+        For what these numbers mean, the remaining failures and the limits of this evaluation, read the{" "}
+        <a
+          className="text-green underline underline-offset-4"
+          href="https://github.com/Ru-1234/Cross-Script-Civic-QA/blob/main/docs/ERROR_ANALYSIS.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          error analysis
+        </a>
+        .
+      </p>
 
       {missing.length > 0 && (
         <div className="mt-6 max-w-[70ch] rounded-lg border border-amber/30 bg-amber-tint p-4 text-[0.95rem] text-amber">
@@ -61,9 +74,9 @@ export function EvaluationView() {
         </div>
       )}
 
-      <Section title="Headline metrics" note="Recall@k: share of answerable queries whose correct passage appears in the top k. MRR@5: mean reciprocal rank of the correct passage. Citation support: share of answered queries whose cited passage is the correct one. Abstention accuracy: share of all test queries where the system correctly answered or correctly held back.">
+      <Section title="Headline metrics" note="Recall@k: share of answerable queries whose correct passage appears in the top k. MRR@5: mean reciprocal rank of the correct passage. Citation support: share of answered queries whose cited passage is the correct one. Abstention accuracy (strict): share of all test queries where the system answered when it should and held back when it should; asking the user to choose counts as a miss on an answerable question. Resolved: the same, but a choice that includes the right passage counts as correct.">
         <Table
-          head={["Method", "Recall@1", "Recall@5", "MRR@5", "Citation support", "Abstention accuracy", "Latency p50 / p95"]}
+          head={["Method", "Recall@1", "Recall@5", "MRR@5", "Citation support", "Abstention accuracy", "Resolved", "Latency p50 / p95"]}
           rows={methods.map((m) => {
             const x = r.results[m];
             return [
@@ -73,6 +86,7 @@ export function EvaluationView() {
               <B key="mrr" on={bestMrr(m)}>{x.retrieval.mrr_at_5}</B>,
               <B key="cit" on={bestCit(m)}>{`${x.citation_support.rate}% (${x.citation_support.supported}/${x.citation_support.answered})`}</B>,
               <B key="abs" on={bestAbs(m)}>{x.abstention.accuracy}%</B>,
+              x.resolved ? <B key="res" on={bestRes(m)}>{`${x.resolved.rate}% (${x.resolved.count}/${r.data.test})`}</B> : "—",
               `${x.latency_ms.p50} / ${x.latency_ms.p95} ms`,
             ];
           })}

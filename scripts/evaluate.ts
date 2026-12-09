@@ -238,7 +238,16 @@ async function main() {
     const fp = rows.filter((r) => !r.answerable && isAnswered(r.byMethod[m].decision as never)).length;
     const suggested = rows.filter((r) => r.byMethod[m].decision === "suggest");
     const sugAnswerable = suggested.filter((r) => r.answerable);
+    // Resolved: the user ends up with the right passage. Answered with the correct citation, or offered a
+    // choice that includes it; for unanswerable questions, held back. Reported next to the strict score.
+    const resolved = rows.filter((r) => {
+      const b = r.byMethod[m];
+      if (!r.answerable) return !isAnswered(b.decision as never);
+      if (isAnswered(b.decision as never)) return b.cited === r.gold;
+      return b.decision === "suggest" && !!r.gold && b.options.includes(r.gold);
+    }).length;
     results[m] = {
+      resolved: { count: resolved, rate: pct(resolved / rows.length) },
       suggestions: {
         total: suggested.length,
         when_answerable: sugAnswerable.length,
@@ -376,12 +385,14 @@ function renderMarkdown(r: any): string {
   const name: Record<string, string> = { bm25: "Keyword (BM25)", dense: "Semantic (e5-small)", hybrid: "Hybrid (RRF)" };
   L.push("# Evaluation results", "");
   L.push(`Generated ${r.generated_at} with \`npm run eval\` (${r.environment.node}${r.environment.embedding_model ? `, ${r.environment.embedding_model}` : ", keyword only"}).`, "");
+  L.push("What these numbers mean, the remaining failures and the limits of this evaluation are discussed in [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).", "");
   L.push(`Test split: ${r.data.test} queries (${r.data.test_answerable} answerable, ${r.data.test_unanswerable} unanswerable). Thresholds: ${r.thresholds.note}`, "");
   L.push("## Headline metrics (held-out test split)", "");
-  L.push("| Method | Recall@1 | Recall@5 | MRR@5 | Citation support | Abstention accuracy | Latency p50 / p95 |", "|---|---|---|---|---|---|---|");
+  L.push("Abstention accuracy is strict: asking the user to choose counts as a miss on an answerable question. Resolved also counts it as correct when the right passage is among the options.", "");
+  L.push("| Method | Recall@1 | Recall@5 | MRR@5 | Citation support | Abstention accuracy | Resolved | Latency p50 / p95 |", "|---|---|---|---|---|---|---|---|");
   for (const m of r.methods) {
     const x = r.results[m];
-    L.push(`| ${name[m]} | ${x.retrieval.recall_at_1}% | ${x.retrieval.recall_at_5}% | ${x.retrieval.mrr_at_5} | ${x.citation_support.rate}% (${x.citation_support.supported}/${x.citation_support.answered}) | ${x.abstention.accuracy}% | ${x.latency_ms.p50} / ${x.latency_ms.p95} ms |`);
+    L.push(`| ${name[m]} | ${x.retrieval.recall_at_1}% | ${x.retrieval.recall_at_5}% | ${x.retrieval.mrr_at_5} | ${x.citation_support.rate}% (${x.citation_support.supported}/${x.citation_support.answered}) | ${x.abstention.accuracy}% | ${x.resolved.rate}% (${x.resolved.count}/${r.data.test}) | ${x.latency_ms.p50} / ${x.latency_ms.p95} ms |`);
   }
   L.push("", "## Abstention", "", "\"Abstained\" includes asking the user to choose between passages. The last columns show how often that happened and, for answerable questions, how often the correct passage was among the choices.", "", "| Method | Answered, answerable | Abstained, answerable | Abstained, unanswerable | Answered, unanswerable | Asked to choose (right one offered) | Threshold | Margin |", "|---|---|---|---|---|---|---|---|");
   for (const m of r.methods) {

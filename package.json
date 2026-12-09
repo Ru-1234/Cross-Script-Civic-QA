@@ -1,0 +1,31 @@
+{
+  "name": "cross-script-civic-qa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-script civic Q&A for Pakistani passport services: Urdu, Roman Urdu and English queries answered from cited official sources.",
+  "scripts": {
+    "prebuild": "tsx scripts/build-data.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "tsc --noEmit",
+    "test": "tsx scripts/selftest.ts",
+    "eval": "tsx scripts/build-data.ts && tsx scripts/evaluate.ts",
+    "eval:keyword": "tsx scripts/build-data.ts && tsx scripts/evaluate.ts --methods=bm25"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.0",
+    "next": "15.5.29",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}

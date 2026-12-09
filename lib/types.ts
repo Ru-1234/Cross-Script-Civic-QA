@@ -48,6 +48,7 @@ export type Decision =
   | "answer" // supported answer with citation
   | "partial" // answer the supported part, flag what is missing
   | "clarify" // ambiguous: ask for details
+  | "suggest" // match is shaky and the methods disagree: offer the top passages to choose from
   | "abstain" // not verifiable from the knowledge base
   | "decline"; // unsafe request or instruction to fabricate
 
@@ -64,6 +65,12 @@ export interface Thresholds {
   bm25: number;
   dense: number;
   hybrid: number;
+  /**
+   * Shaky-match margin per method. When confidence is less than this far above
+   * the threshold AND keyword and semantic search disagree on the top passage,
+   * the user is asked to choose instead of being given an answer.
+   */
+  margin: Record<Method, number>;
   calibrated: boolean;
   note: string;
 }

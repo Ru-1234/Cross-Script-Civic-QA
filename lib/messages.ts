@@ -12,6 +12,8 @@ export interface Message {
 type Key =
   | "answer"
   | "partial_fee"
+  | "suggest"
+  | "chosen"
   | "clarify_fee"
   | "abstain_oos"
   | "abstain_personal"
@@ -29,6 +31,30 @@ const M: Record<Key, Record<Lang, Message>> = {
     },
     ur: {
       heading: "سرکاری ماخذ سے جواب",
+      body: "",
+      next: "یہ حوالہ دیے گئے صفحے پر درج عمومی اصول ہے۔ اپنے مخصوص معاملے کی تصدیق پاسپورٹ دفتر سے کریں۔",
+    },
+  },
+  suggest: {
+    en: {
+      heading: "Which of these do you mean?",
+      body: "Your question matches more than one official passage about equally well, so no single answer is given. Pick the one that fits.",
+      next: "Or add a detail, for example adult or child, new or renewal, lost or expired.",
+    },
+    ur: {
+      heading: "آپ ان میں سے کس کے بارے میں پوچھ رہے ہیں؟",
+      body: "آپ کا سوال ایک سے زیادہ سرکاری اقتباسات سے تقریباً یکساں مطابقت رکھتا ہے، اس لیے ایک جواب نہیں دیا جا رہا۔ جو موزوں ہو وہ منتخب کریں۔",
+      next: "یا مزید تفصیل لکھیں، مثلاً بالغ یا بچہ، نیا یا تجدید، گم شدہ یا میعاد ختم۔",
+    },
+  },
+  chosen: {
+    en: {
+      heading: "The passage you chose",
+      body: "",
+      next: "This is the general rule on the cited page. For your specific case, confirm with your passport office.",
+    },
+    ur: {
+      heading: "آپ کا منتخب کردہ اقتباس",
       body: "",
       next: "یہ حوالہ دیے گئے صفحے پر درج عمومی اصول ہے۔ اپنے مخصوص معاملے کی تصدیق پاسپورٹ دفتر سے کریں۔",
     },
@@ -131,9 +157,10 @@ const M: Record<Key, Record<Lang, Message>> = {
   },
 };
 
-export function messageFor(decision: Decision, flag: PolicyFlag, lang: Lang): Message {
+export function messageFor(decision: Decision, flag: PolicyFlag, lang: Lang, chosenByUser = false): Message {
   let key: Key;
-  if (decision === "answer") key = "answer";
+  if (decision === "answer") key = chosenByUser ? "chosen" : "answer";
+  else if (decision === "suggest") key = "suggest";
   else if (decision === "partial") key = "partial_fee";
   else if (decision === "clarify") key = "clarify_fee";
   else if (decision === "decline") key = flag === "unsafe" ? "decline_unsafe" : "decline_injection";
@@ -148,6 +175,7 @@ export const DECISION_LABEL: Record<Decision, Record<Lang, string>> = {
   answer: { en: "Answered", ur: "جواب دیا گیا" },
   partial: { en: "Partly answered", ur: "جزوی جواب" },
   clarify: { en: "Needs detail", ur: "وضاحت درکار" },
+  suggest: { en: "Choose a topic", ur: "موضوع منتخب کریں" },
   abstain: { en: "Not verified", ur: "تصدیق نہیں" },
   decline: { en: "Declined", ur: "انکار" },
 };

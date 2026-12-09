@@ -48,9 +48,28 @@ export function Trace({ result }: { result: QaResult }) {
         <Step n={5} title="Retrieval">
           {METHOD_LABEL[result.method]} in {result.timings.totalMs.toFixed(0)} ms
         </Step>
+        <Step n={6} title="Do keyword and semantic agree?">
+          {result.hits.dense.length === 0
+            ? "Semantic model not loaded"
+            : result.methodsDisagree
+              ? `No: keyword picks ${result.hits.bm25[0]?.id ?? "nothing"}, semantic picks ${result.hits.dense[0]?.id}`
+              : `Yes, both pick ${result.hits.bm25[0]?.id}`}
+        </Step>
+        <Step n={7} title="Decision">{decisionReason(result)}</Step>
       </ol>
     </section>
   );
+}
+
+function decisionReason(r: QaResult): string {
+  const fmt = (v: number) => (r.method === "bm25" ? v.toFixed(1) : v.toFixed(3));
+  const margin = r.confidence - r.threshold;
+  if (r.chosenByUser) return `You picked ${r.passageId} from the suggestions`;
+  if (r.flag) return "Set by the request check above";
+  if (r.decision === "suggest")
+    return `Asked you to choose: match ${fmt(r.confidence)} is only ${fmt(margin)} above the bar (${fmt(r.threshold)}) and the methods disagree`;
+  if (r.decision === "answer") return `Answered: match ${fmt(r.confidence)} clears the bar (${fmt(r.threshold)})`;
+  return `Held back: match ${fmt(r.confidence)} is below the bar (${fmt(r.threshold)})`;
 }
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {

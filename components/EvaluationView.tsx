@@ -92,12 +92,24 @@ export function EvaluationView() {
         />
       </Section>
 
-      <Section title="Answering vs holding back" note="The threshold is calibrated on training questions and separate dev negatives, never on the test split.">
+      <Section
+        title="Answering vs holding back"
+        note="Threshold and shaky-match margin are calibrated on training questions and separate dev negatives, never on the test split. Held back includes asking the user to choose between passages; the last column shows how often that happened and, for answerable questions, how often the right passage was among the choices."
+      >
         <Table
-          head={["Method", "Answered, should answer", "Held back, should answer", "Held back, should hold back", "Answered, should hold back", "Threshold"]}
+          head={["Method", "Answered, should answer", "Held back, should answer", "Held back, should hold back", "Answered, should hold back", "Asked to choose (right one offered)", "Threshold / margin"]}
           rows={methods.map((m) => {
             const a = r.results[m].abstention;
-            return [NAME[m], a.answered_when_answerable, a.abstained_when_answerable, a.abstained_when_unanswerable, a.answered_when_unanswerable, r.results[m].threshold];
+            const s = r.results[m].suggestions;
+            return [
+              NAME[m],
+              a.answered_when_answerable,
+              a.abstained_when_answerable,
+              a.abstained_when_unanswerable,
+              a.answered_when_unanswerable,
+              s ? `${s.total} (${s.correct_passage_offered}/${s.when_answerable})` : "—",
+              s ? `${r.results[m].threshold} / ${s.margin}` : r.results[m].threshold,
+            ];
           })}
         />
       </Section>

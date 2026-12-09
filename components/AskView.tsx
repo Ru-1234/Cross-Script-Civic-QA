@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { QaResult } from "@/lib/engine";
+import { chooseSuggestion, type QaResult } from "@/lib/engine";
 import type { Lang } from "@/lib/messages";
 import type { Method } from "@/lib/types";
 import { AnswerSlip } from "./AnswerSlip";
@@ -27,6 +27,7 @@ const MORE = [
 
 // Questions the assistant should not answer outright.
 const EDGE = [
+  { q: "Mujhe passport banwana hai", why: "Vague" },
   { q: "How much does it cost?", why: "Ambiguous" },
   { q: "Mera passport kab ghar pohanchay ga?", why: "Personal status" },
   { q: "Who will win the next Cricket World Cup?", why: "Out of scope" },
@@ -141,7 +142,7 @@ export function AskView() {
         <div ref={resultRef} tabIndex={-1} className="mt-10 outline-none" aria-live="polite">
           {result ? (
             <>
-              <AnswerSlip result={result} lang={lang} />
+              <AnswerSlip result={result} lang={lang} onChoose={(id) => setResult(chooseSuggestion(result, id))} />
               <RetrievalCompare result={result} denseReady={denseReady} />
             </>
           ) : (

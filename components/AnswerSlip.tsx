@@ -10,6 +10,7 @@ const TONE: Record<Decision, string> = {
   answer: "bg-green-tint text-green-deep",
   partial: "bg-amber-tint text-amber",
   clarify: "bg-amber-tint text-amber",
+  suggest: "bg-amber-tint text-amber",
   abstain: "bg-paper text-muted border border-line",
   decline: "bg-red-tint text-red",
 };
@@ -22,8 +23,16 @@ function T({ lang, children, className = "" }: { lang: Lang; children: React.Rea
   );
 }
 
-export function AnswerSlip({ result, lang }: { result: QaResult; lang: Lang }) {
-  const msg = messageFor(result.decision, result.flag, lang);
+export function AnswerSlip({
+  result,
+  lang,
+  onChoose,
+}: {
+  result: QaResult;
+  lang: Lang;
+  onChoose?: (passageId: string) => void;
+}) {
+  const msg = messageFor(result.decision, result.flag, lang, result.chosenByUser);
   const passage = result.passageId ? getPassage(result.passageId) : null;
   const doc = passage ? getDocument(passage.doc_id) : null;
   const isAnswer = result.passageRole === "answer" && passage;
@@ -40,6 +49,7 @@ export function AnswerSlip({ result, lang }: { result: QaResult; lang: Lang }) {
           <T lang={lang}>{DECISION_LABEL[result.decision][lang]}</T>
         </span>
         {isAnswer && <span className="text-sm text-muted">Passage {passage!.id}: {passage!.title}</span>}
+        {result.chosenByUser && <span className="text-sm text-amber">Picked by you from the suggestions</span>}
       </div>
 
       <div className={`px-6 pb-6 pt-3 sm:px-8 ${lang === "ur" ? "text-right" : ""}`} dir={lang === "ur" ? "rtl" : "ltr"}>
@@ -58,6 +68,33 @@ export function AnswerSlip({ result, lang }: { result: QaResult; lang: Lang }) {
             {msg.body}
           </p>
         )}
+        {result.decision === "suggest" && result.options.length > 0 && (
+          <ul className="mt-4 grid max-w-[68ch] gap-2" aria-label={lang === "ur" ? "تجویز کردہ موضوعات" : "Suggested topics"}>
+            {result.options.map((id) => {
+              const p = getPassage(id);
+              const d = getDocument(p.doc_id);
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => onChoose?.(id)}
+                    className="w-full rounded-lg border border-line bg-sheet px-4 py-3 text-start transition-colors hover:border-green hover:bg-green-tint"
+                  >
+                    <span className="flex items-baseline gap-2">
+                      <span className="font-bold text-green-deep">{p.id}</span>
+                      <span className="font-bold">{p.title}</span>
+                    </span>
+                    <span className={`mt-1 block text-sm text-muted ${lang === "ur" ? "urdu" : ""}`} lang={lang}>
+                      {lang === "ur" ? p.answer_ur : p.answer_en.length > 110 ? p.answer_en.slice(0, 108) + "…" : p.answer_en}
+                    </span>
+                    <span className="mt-1 block text-xs text-muted" dir="ltr">{d.title} ({d.doc_id})</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
         {msg.next && (
           <p className={`mt-3 max-w-[68ch] text-[0.98rem] leading-relaxed text-muted ${lang === "ur" ? "urdu" : ""}`} lang={lang}>
             {msg.next}

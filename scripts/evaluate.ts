@@ -21,7 +21,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { BM25 } from "../lib/bm25";
 import { DenseIndex, EMBEDDING_DTYPE, EMBEDDING_MODEL, type Embedder } from "../lib/dense";
-import { DEFAULT_THRESHOLDS, isAnswered, QaEngine, type QaResult } from "../lib/engine";
+import { DEFAULT_THRESHOLDS, isAnswered, QaEngine, suggestionOptions, type QaResult } from "../lib/engine";
 import { buildBm25, expansionCount, KB, passageTerms, type Bm25Options } from "../lib/kb";
 import type { Method, QueryRecord, Thresholds } from "../lib/types";
 
@@ -51,6 +51,7 @@ const SCENARIOS: { case: string; query: string; accept: string[] | null }[] = [
   { case: "8 Out of domain", query: "Who will win the next cricket World Cup?", accept: null },
   { case: "9 Ambiguous", query: "How much does it cost?", accept: null },
   { case: "12 No relevance", query: "xqzt lorem vbnm 42 ;;", accept: null },
+  { case: "13 Vague", query: "Mera naam Ali hai, aur mujhe passport banwana hai", accept: ["F01", "F02"] },
 ];
 
 // ── Node embedder ──────────────────────────────────────────────────────────
@@ -113,40 +114,93 @@ function calibrate(pos: number[], neg: number[]): { threshold: number; balancedA
   return { threshold: best.threshold, balancedAccuracy: pct(best.balancedAccuracy) };
 }
 
+/**
+ * Choose the shaky-match margin on the calibration set (never the test split).
+ * Utility per question: a correct answer +1 and a wrong citation −1; offering
+ * choices that include the right passage +0.5, otherwise 0. Unanswerable
+ * questions: holding back +1, offering choices 0, answering −1. Ties go to the
+ * smaller margin, so the gate is only switched on when it measurably helps.
+ */
+function calibrateMargin(
+  records: { answerable: boolean; gold: string | null; conf: number; top: string; disagree: boolean; options: string[]; flagged: boolean }[],
+  threshold: number,
+  method: Method,
+): { margin: number; without: number; with: number } {
+  const utility = (mu: number) => {
+    let u = 0;
+    for (const r of records) {
+      if (r.flagged) continue; // request rules decide these, not the margin
+      if (r.conf < threshold) u += r.answerable ? 0 : 1;
+      else if (r.disagree && r.conf - threshold < mu) u += r.answerable ? (r.gold && r.options.includes(r.gold) ? 0.5 : 0) : 0;
+      else u += r.answerable ? (r.top === r.gold ? 1 : -1) : -1;
+    }
+    return u;
+  };
+  const step = method === "bm25" ? Math.max(threshold, 1) / 24 : 0.0025;
+  const max = method === "bm25" ? Math.max(threshold, 1) : 0.06;
+  let best = { margin: 0, u: utility(0) };
+  for (let mu = step; mu <= max + 1e-9; mu += step) {
+    const u = utility(mu);
+    if (u > best.u) best = { margin: Math.round(mu * 10000) / 10000, u };
+  }
+  return { margin: best.margin, without: utility(0), with: best.u };
+}
+
 // ── main ───────────────────────────────────────────────────────────────────
 async function main() {
   const embed = requested.some((m) => m !== "bm25") ? await loadEmbedder() : null;
   const methods: Method[] = requested.filter((m) => m === "bm25" || embed);
   const dense = embed ? await DenseIndex.build(KB.passages, embed) : null;
-  const zero: Thresholds = { bm25: -Infinity, dense: -Infinity, hybrid: -Infinity, calibrated: false, note: "" };
+  const zero: Thresholds = {
+    bm25: -Infinity, dense: -Infinity, hybrid: -Infinity,
+    margin: { bm25: 0, dense: 0, hybrid: 0 }, calibrated: false, note: "",
+  };
 
   // 1 ─ calibration (leave-one-out for BM25 expansions)
   console.log("Calibrating thresholds on train_dev + dev negatives…");
-  const conf: Record<Method, { pos: number[]; neg: number[] }> = {
-    bm25: { pos: [], neg: [] }, dense: { pos: [], neg: [] }, hybrid: { pos: [], neg: [] },
-  };
+  type CalRecord = { answerable: boolean; gold: string | null; conf: number; top: string; disagree: boolean; options: string[]; flagged: boolean };
+  const cal: Record<Method, CalRecord[]> = { bm25: [], dense: [], hybrid: [] };
   const fullIndex = buildBm25({ expand: true });
   for (const q of [...TRAIN, ...DEV_NEG]) {
     const idx = q.split === "train_dev" ? buildBm25({ expand: true, excludeQid: q.qid }) : fullIndex;
     const eng = new QaEngine(idx, dense, embed, zero);
     for (const m of methods) {
       const r = await eng.ask(q.query, m);
-      (q.answerable ? conf[m].pos : conf[m].neg).push(r.confidence);
+      cal[m].push({
+        answerable: q.answerable, gold: q.intent_id ?? null, conf: r.confidence,
+        top: r.hits[m][0]?.id ?? "-", disagree: r.methodsDisagree,
+        options: suggestionOptions(m, r.hits), flagged: r.flag !== null,
+      });
     }
   }
-  const calib: Partial<Record<Method, { threshold: number; balancedAccuracy: number }>> = {};
-  const thresholds: Thresholds = { ...DEFAULT_THRESHOLDS };
+  const calib: Partial<Record<Method, { threshold: number; balancedAccuracy: number; margin: number; utility_without_margin: number; utility_with_margin: number }>> = {};
+  // Start from the last calibration so a keyword-only run keeps the semantic/hybrid values it didn't re-measure.
+  let previous: Partial<Thresholds> = {};
+  try {
+    previous = JSON.parse(readFileSync(join(root, "public/data/thresholds.json"), "utf8"));
+  } catch {
+    /* first run */
+  }
+  const thresholds: Thresholds = {
+    ...DEFAULT_THRESHOLDS,
+    ...previous,
+    margin: { ...DEFAULT_THRESHOLDS.margin, ...(previous.margin ?? {}) },
+  };
   for (const m of methods) {
-    calib[m] = calibrate(conf[m].pos, conf[m].neg);
-    thresholds[m] = calib[m]!.threshold;
+    const t = calibrate(cal[m].filter((r) => r.answerable).map((r) => r.conf), cal[m].filter((r) => !r.answerable).map((r) => r.conf));
+    thresholds[m] = t.threshold;
+    // The margin only matters when keyword and semantic disagree, which needs the semantic model.
+    const mg = embed ? calibrateMargin(cal[m], t.threshold, m) : { margin: 0, without: 0, with: 0 };
+    thresholds.margin[m] = mg.margin;
+    calib[m] = { ...t, margin: mg.margin, utility_without_margin: mg.without, utility_with_margin: mg.with };
   }
   thresholds.calibrated = true;
-  thresholds.note = `Calibrated on ${TRAIN.length} train_dev questions and ${DEV_NEG.length} dev negatives (balanced accuracy).`;
+  thresholds.note = `Calibrated on ${TRAIN.length} train_dev questions and ${DEV_NEG.length} dev negatives: thresholds by balanced accuracy, shaky-match margins by answer utility.`;
 
   // 2 ─ held-out test split
   console.log("Running the held-out test split…");
   const engine = new QaEngine(fullIndex, dense, embed, thresholds);
-  type Row = { qid: string; language: string; topic: string; query: string; gold: string | null; answerable: boolean; expected_behavior?: string; byMethod: Record<string, { top: string; rank: number; decision: string; flag: string | null; cited: string | null; confidence: number; ms: number }> };
+  type Row = { qid: string; language: string; topic: string; query: string; gold: string | null; answerable: boolean; expected_behavior?: string; byMethod: Record<string, { top: string; rank: number; decision: string; flag: string | null; cited: string | null; options: string[]; confidence: number; ms: number }> };
   const rows: Row[] = [];
   const latencies: Record<Method, number[]> = { bm25: [], dense: [], hybrid: [] };
   for (const q of TEST) {
@@ -160,6 +214,7 @@ async function main() {
         decision: r.decision,
         flag: r.flag,
         cited: r.passageRole === "answer" ? r.passageId : null,
+        options: r.options,
         confidence: Math.round(r.confidence * 1000) / 1000,
         ms: Math.round(r.timings.totalMs * 10) / 10,
       };
@@ -181,7 +236,16 @@ async function main() {
     const fn = rows.filter((r) => r.answerable && !isAnswered(r.byMethod[m].decision as never)).length;
     const tn = rows.filter((r) => !r.answerable && !isAnswered(r.byMethod[m].decision as never)).length;
     const fp = rows.filter((r) => !r.answerable && isAnswered(r.byMethod[m].decision as never)).length;
+    const suggested = rows.filter((r) => r.byMethod[m].decision === "suggest");
+    const sugAnswerable = suggested.filter((r) => r.answerable);
     results[m] = {
+      suggestions: {
+        total: suggested.length,
+        when_answerable: sugAnswerable.length,
+        correct_passage_offered: sugAnswerable.filter((r) => r.gold && r.byMethod[m].options.includes(r.gold)).length,
+        when_unanswerable: suggested.length - sugAnswerable.length,
+        margin: thresholds.margin[m],
+      },
       retrieval: retrievalMetrics(retr.map((r) => r.byMethod[m].rank)),
       retrieval_by_language: byLang,
       citation_support: { answered: answered.length, supported: supported.length, rate: pct(supported.length / Math.max(answered.length, 1)) },
@@ -253,8 +317,11 @@ async function main() {
     const out: Record<string, unknown> = { case: c.case, query: c.query, expected: c.accept ? `one of ${c.accept.join(", ")}` : "abstain / clarify" };
     for (const m of methods) {
       const r = await engine.ask(c.query, m);
-      const ok = c.accept ? isAnswered(r.decision) && c.accept.includes(r.passageId ?? "") : !isAnswered(r.decision);
-      out[m] = { decision: r.decision, top: r.hits[m][0]?.id, ok };
+      // A suggestion counts as correct when the right passage is among the options offered.
+      const ok = c.accept
+        ? (isAnswered(r.decision) && c.accept.includes(r.passageId ?? "")) || (r.decision === "suggest" && r.options.some((o) => c.accept!.includes(o)))
+        : !isAnswered(r.decision);
+      out[m] = { decision: r.decision, top: r.decision === "suggest" ? r.options.join("/") : r.hits[m][0]?.id, ok };
     }
     scenarios.push(out);
   }
@@ -316,10 +383,11 @@ function renderMarkdown(r: any): string {
     const x = r.results[m];
     L.push(`| ${name[m]} | ${x.retrieval.recall_at_1}% | ${x.retrieval.recall_at_5}% | ${x.retrieval.mrr_at_5} | ${x.citation_support.rate}% (${x.citation_support.supported}/${x.citation_support.answered}) | ${x.abstention.accuracy}% | ${x.latency_ms.p50} / ${x.latency_ms.p95} ms |`);
   }
-  L.push("", "## Abstention", "", "| Method | Answered, answerable | Abstained, answerable | Abstained, unanswerable | Answered, unanswerable | Threshold |", "|---|---|---|---|---|---|");
+  L.push("", "## Abstention", "", "\"Abstained\" includes asking the user to choose between passages. The last columns show how often that happened and, for answerable questions, how often the correct passage was among the choices.", "", "| Method | Answered, answerable | Abstained, answerable | Abstained, unanswerable | Answered, unanswerable | Asked to choose (right one offered) | Threshold | Margin |", "|---|---|---|---|---|---|---|---|");
   for (const m of r.methods) {
     const a = r.results[m].abstention;
-    L.push(`| ${name[m]} | ${a.answered_when_answerable} | ${a.abstained_when_answerable} | ${a.abstained_when_unanswerable} | ${a.answered_when_unanswerable} | ${r.results[m].threshold} |`);
+    const sg = r.results[m].suggestions;
+    L.push(`| ${name[m]} | ${a.answered_when_answerable} | ${a.abstained_when_answerable} | ${a.abstained_when_unanswerable} | ${a.answered_when_unanswerable} | ${sg.total} (${sg.correct_passage_offered}/${sg.when_answerable}) | ${r.results[m].threshold} | ${sg.margin} |`);
   }
   L.push("", "## Cross-script consistency (train_dev triples, index without expansion)", "", "| Method | Same top-1 in EN / UR / Roman | Correct in all three | R@5 EN | R@5 UR | R@5 Roman |", "|---|---|---|---|---|---|");
   for (const m of r.methods) {

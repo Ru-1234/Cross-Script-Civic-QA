@@ -80,10 +80,6 @@ npm run build        # static export into out/
 
 The request rules were written for categories of requests (personal status, fees, injection, …), not tuned to individual test queries. Still, some N-series test queries are close to typical examples of those categories, so treat the negative-case results as partly in-sample for the rules layer. See `docs/EVALUATION.md` for the latest numbers and failure cases.
 
-## Deploy on Vercel
-
-Import the repository in Vercel. It detects Next.js and uses `vercel.json` (`next build`, output `out/`). No environment variables or server functions are needed. Visitors' browsers fetch the model weights from the Hugging Face hub.
-
 ## Limitations
 
 - Small knowledge base (30 passages, ordinary passports only). No fee amounts, NADRA services or visas.

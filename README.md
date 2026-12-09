@@ -14,7 +14,7 @@ The whole app runs in the browser. The multilingual embedding model is loaded lo
 | Query normalization | NFKC; removes zero-width and direction marks; folds Arabic and Urdu letter variants (ي→ی, ك→ک, ه→ہ); strips diacritics and tatweel; converts Urdu and Arabic-Indic digits; collapses whitespace and punctuation. Roman Urdu spelling keys (Soundex-style consonant skeletons) make `pasport` match `passport` and `chahye` match `chahiye`. |
 | Retrieval, 2+ approaches | Keyword (BM25), semantic (multilingual-e5-small) and hybrid (Reciprocal Rank Fusion), compared side by side in the UI and in the evaluation. |
 | Evidence-grounded answers | Answers are curated summaries of one retrieved passage, always shown with the source text and its URL. Nothing is generated freely. |
-| Unanswerable queries | Calibrated confidence threshold, plus request rules for personal status, fee amounts, time-sensitive questions, conflicting sources, unsafe requests and prompt injection. |
+| Unanswerable queries | Calibrated confidence threshold, plus request rules for personal status, fee amounts, time-sensitive questions, conflicting sources, unsafe requests and prompt injection. When a match only just clears the threshold and keyword and semantic search disagree, the user is shown the top passages to choose from instead of a guessed answer. |
 | Traceability | Every passage keeps its document ID, source URL and passage ID (for example `DGIP-ORD › F05`). |
 | Evaluation | `npm run eval` reports Recall@1/@5, MRR@5, citation support, abstention, cross-script consistency, latency, a normalization ablation and every failure case. The results also appear on the Evaluation page. |
 | Usability | Question box, answer-language choice (same as question, English, اردو), retrieval-method choice, a step-by-step trace, and a keyboard-accessible, responsive layout with right-to-left Nastaliq Urdu. |
@@ -73,12 +73,16 @@ npm run build        # static export into out/
 
 ## Evaluation protocol
 
-1. **Calibration.** One abstention threshold per method, chosen to maximize balanced accuracy on the 90 `train_dev` questions (should answer) and the 12 dev negatives (should not). Keyword scores are computed leave-one-out: each training question is removed from its own passage's expansion before it is scored.
+1. **Calibration.** One abstention threshold per method, chosen to maximize balanced accuracy on the 90 `train_dev` questions (should answer) and the 12 dev negatives (should not). Then a shaky-match margin per method, chosen on the same questions to maximize answer utility (correct answer +1, wrong citation −1, right passage among offered choices +0.5). Keyword scores are computed leave-one-out: each training question is removed from its own passage's expansion before it is scored.
 2. **Test.** All headline numbers are on the 60 `test` queries, which are never used for expansion or tuning.
 3. **Cross-script consistency.** For each of the 30 training intents, checks whether the English, Urdu and Roman Urdu versions retrieve the same top passage, using an index without expansion.
 4. **Citation support** is measured automatically: an answered query counts as supported when the cited passage is the gold passage for that query.
 
 The request rules were written for categories of requests (personal status, fees, injection, …), not tuned to individual test queries. Still, some N-series test queries are close to typical examples of those categories, so treat the negative-case results as partly in-sample for the rules layer. See `docs/EVALUATION.md` for the latest numbers and failure cases.
+
+## Deploy on Vercel
+
+Import the repository in Vercel. `vercel.json` pins the Next.js preset and the `.next` output directory, overriding any dashboard setting. No environment variables or server functions are needed. Visitors' browsers fetch the model weights from the Hugging Face hub.
 
 ## Limitations
 

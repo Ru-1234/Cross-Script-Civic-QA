@@ -1,7 +1,7 @@
 {
   "bm25": 6.268,
-  "dense": 0.83,
-  "hybrid": 0.83,
+  "dense": 0.829,
+  "hybrid": 0.81,
   "calibrated": true,
   "note": "Calibrated on 90 train_dev questions and 12 dev negatives (balanced accuracy)."
 }

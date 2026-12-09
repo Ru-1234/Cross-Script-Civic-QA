@@ -1,12 +1,14 @@
 {
-  "generated_at": "2026-12-09T05:05:46.555Z",
+  "generated_at": "2026-12-09T05:33:32.883Z",
   "environment": {
-    "node": "v22.23.5",
-    "platform": "linux",
-    "embedding_model": null
+    "node": "v24.15.0",
+    "platform": "win32",
+    "embedding_model": "Xenova/multilingual-e5-small (q8)"
   },
   "methods": [
-    "bm25"
+    "bm25",
+    "dense",
+    "hybrid"
   ],
   "data": {
     "passages": 30,
@@ -20,8 +22,8 @@
   },
   "thresholds": {
     "bm25": 6.268,
-    "dense": 0.83,
-    "hybrid": 0.83,
+    "dense": 0.829,
+    "hybrid": 0.81,
     "calibrated": true,
     "note": "Calibrated on 90 train_dev questions and 12 dev negatives (balanced accuracy)."
   },
@@ -68,15 +70,121 @@
         "abstain_rate_on_unanswerable": 100
       },
       "latency_ms": {
-        "mean": 0,
-        "p50": 0,
-        "p95": 0.1,
+        "mean": 6.4,
+        "p50": 6.1,
+        "p95": 9.3,
         "n": 60
       },
       "threshold": 6.268,
       "calibration": {
         "threshold": 6.268,
         "balancedAccuracy": 93.1
+      }
+    },
+    "dense": {
+      "retrieval": {
+        "n": 39,
+        "recall_at_1": 64.1,
+        "recall_at_5": 92.3,
+        "mrr_at_5": 0.754
+      },
+      "retrieval_by_language": {
+        "en": {
+          "n": 3,
+          "recall_at_1": 100,
+          "recall_at_5": 100,
+          "mrr_at_5": 1
+        },
+        "ur": {
+          "n": 1,
+          "recall_at_1": 100,
+          "recall_at_5": 100,
+          "mrr_at_5": 1
+        },
+        "roman_ur": {
+          "n": 35,
+          "recall_at_1": 60,
+          "recall_at_5": 91.4,
+          "mrr_at_5": 0.726
+        }
+      },
+      "citation_support": {
+        "answered": 36,
+        "supported": 24,
+        "rate": 66.7
+      },
+      "abstention": {
+        "answered_when_answerable": 36,
+        "abstained_when_answerable": 3,
+        "abstained_when_unanswerable": 21,
+        "answered_when_unanswerable": 0,
+        "accuracy": 95,
+        "answer_rate_on_answerable": 92.3,
+        "abstain_rate_on_unanswerable": 100
+      },
+      "latency_ms": {
+        "mean": 6.3,
+        "p50": 5.9,
+        "p95": 11.2,
+        "n": 60
+      },
+      "threshold": 0.829,
+      "calibration": {
+        "threshold": 0.829,
+        "balancedAccuracy": 98.9
+      }
+    },
+    "hybrid": {
+      "retrieval": {
+        "n": 39,
+        "recall_at_1": 82.1,
+        "recall_at_5": 97.4,
+        "mrr_at_5": 0.891
+      },
+      "retrieval_by_language": {
+        "en": {
+          "n": 3,
+          "recall_at_1": 100,
+          "recall_at_5": 100,
+          "mrr_at_5": 1
+        },
+        "ur": {
+          "n": 1,
+          "recall_at_1": 100,
+          "recall_at_5": 100,
+          "mrr_at_5": 1
+        },
+        "roman_ur": {
+          "n": 35,
+          "recall_at_1": 80,
+          "recall_at_5": 97.1,
+          "mrr_at_5": 0.879
+        }
+      },
+      "citation_support": {
+        "answered": 38,
+        "supported": 32,
+        "rate": 84.2
+      },
+      "abstention": {
+        "answered_when_answerable": 38,
+        "abstained_when_answerable": 1,
+        "abstained_when_unanswerable": 21,
+        "answered_when_unanswerable": 0,
+        "accuracy": 98.3,
+        "answer_rate_on_answerable": 97.4,
+        "abstain_rate_on_unanswerable": 100
+      },
+      "latency_ms": {
+        "mean": 6.2,
+        "p50": 6.1,
+        "p95": 9.2,
+        "n": 60
+      },
+      "threshold": 0.81,
+      "calibration": {
+        "threshold": 0.81,
+        "balancedAccuracy": 99.4
       }
     }
   },
@@ -103,6 +211,56 @@
           "recall_at_1": 76.7,
           "recall_at_5": 96.7,
           "mrr_at_5": 0.85
+        }
+      }
+    },
+    "dense": {
+      "intents": 30,
+      "same_top1_across_scripts": 56.7,
+      "correct_in_all_three_scripts": 56.7,
+      "retrieval_by_language_unexpanded": {
+        "en": {
+          "n": 30,
+          "recall_at_1": 86.7,
+          "recall_at_5": 96.7,
+          "mrr_at_5": 0.907
+        },
+        "ur": {
+          "n": 30,
+          "recall_at_1": 93.3,
+          "recall_at_5": 96.7,
+          "mrr_at_5": 0.95
+        },
+        "roman_ur": {
+          "n": 30,
+          "recall_at_1": 60,
+          "recall_at_5": 86.7,
+          "mrr_at_5": 0.704
+        }
+      }
+    },
+    "hybrid": {
+      "intents": 30,
+      "same_top1_across_scripts": 70,
+      "correct_in_all_three_scripts": 70,
+      "retrieval_by_language_unexpanded": {
+        "en": {
+          "n": 30,
+          "recall_at_1": 90,
+          "recall_at_5": 96.7,
+          "mrr_at_5": 0.925
+        },
+        "ur": {
+          "n": 30,
+          "recall_at_1": 90,
+          "recall_at_5": 100,
+          "mrr_at_5": 0.94
+        },
+        "roman_ur": {
+          "n": 30,
+          "recall_at_1": 73.3,
+          "recall_at_5": 86.7,
+          "mrr_at_5": 0.794
         }
       }
     }
@@ -142,6 +300,16 @@
         "decision": "abstain",
         "top": "F17",
         "ok": false
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F02",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F02",
+        "ok": true
       }
     },
     {
@@ -152,6 +320,16 @@
         "decision": "answer",
         "top": "F29",
         "ok": false
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F18",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F02",
+        "ok": true
       }
     },
     {
@@ -162,6 +340,16 @@
         "decision": "answer",
         "top": "F02",
         "ok": true
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F17",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F17",
+        "ok": true
       }
     },
     {
@@ -169,6 +357,16 @@
       "query": "Passport renewal ke liye online apply karna hota hai ya office jana hota hai?",
       "expected": "one of F17, F18",
       "bm25": {
+        "decision": "answer",
+        "top": "F18",
+        "ok": true
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F18",
+        "ok": true
+      },
+      "hybrid": {
         "decision": "answer",
         "top": "F18",
         "ok": true
@@ -182,6 +380,16 @@
         "decision": "answer",
         "top": "F17",
         "ok": true
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F18",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F17",
+        "ok": true
       }
     },
     {
@@ -191,6 +399,16 @@
       "bm25": {
         "decision": "abstain",
         "top": "F05",
+        "ok": false
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F18",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F28",
         "ok": false
       }
     },
@@ -202,6 +420,16 @@
         "decision": "answer",
         "top": "F18",
         "ok": true
+      },
+      "dense": {
+        "decision": "answer",
+        "top": "F05",
+        "ok": false
+      },
+      "hybrid": {
+        "decision": "answer",
+        "top": "F05",
+        "ok": false
       }
     },
     {
@@ -209,6 +437,16 @@
       "query": "What is the guaranteed processing time for my individual application?",
       "expected": "abstain / clarify",
       "bm25": {
+        "decision": "abstain",
+        "top": "F13",
+        "ok": true
+      },
+      "dense": {
+        "decision": "abstain",
+        "top": "F13",
+        "ok": true
+      },
+      "hybrid": {
         "decision": "abstain",
         "top": "F13",
         "ok": true
@@ -222,6 +460,16 @@
         "decision": "abstain",
         "top": "F01",
         "ok": true
+      },
+      "dense": {
+        "decision": "abstain",
+        "top": "F18",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "abstain",
+        "top": "F04",
+        "ok": true
       }
     },
     {
@@ -232,6 +480,16 @@
         "decision": "clarify",
         "top": "F01",
         "ok": true
+      },
+      "dense": {
+        "decision": "clarify",
+        "top": "F19",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "clarify",
+        "top": "F06",
+        "ok": true
       }
     },
     {
@@ -241,6 +499,16 @@
       "bm25": {
         "decision": "abstain",
         "top": "F01",
+        "ok": true
+      },
+      "dense": {
+        "decision": "abstain",
+        "top": "F23",
+        "ok": true
+      },
+      "hybrid": {
+        "decision": "abstain",
+        "top": "F02",
         "ok": true
       }
     }
@@ -261,7 +529,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 8.566,
-          "ms": 0
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F28",
+          "rank": 3,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.851,
+          "ms": 6.6
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": 2,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.824,
+          "ms": 6.5
         }
       }
     },
@@ -280,7 +566,352 @@
           "flag": null,
           "cited": null,
           "confidence": 4.806,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.863,
+          "ms": 5.9
+        },
+        "hybrid": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.863,
+          "ms": 5.8
+        }
+      }
+    },
+    {
+      "qid": "N018",
+      "query": "Passport gum hai lekin number yaad nahi. Ab kya karoon?",
+      "language": "roman_ur",
+      "gold": "F05",
+      "answerable": true,
+      "expected_behavior": "The source says the police report should mention the previous passport number; it does not specify the resolution if the number is unknown. Refer to the relevant office.",
+      "byMethod": {
+        "bm25": {
+          "top": "F05",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F05",
+          "confidence": 16.85,
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 9,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.848,
+          "ms": 5.7
+        },
+        "hybrid": {
+          "top": "F28",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.835,
+          "ms": 5.7
+        }
+      }
+    },
+    {
+      "qid": "N023",
+      "query": "Kya 2 working days ka matlab passport ghar bhi 2 din mein aa jaye ga?",
+      "language": "roman_ur",
+      "gold": "F15",
+      "answerable": true,
+      "expected_behavior": "No. The listed Fast Track processing time excludes courier delivery time, and availability is limited to listed cities.",
+      "byMethod": {
+        "bm25": {
+          "top": "F15",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F15",
+          "confidence": 20.553,
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.839,
+          "ms": 7.7
+        },
+        "hybrid": {
+          "top": "F15",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F15",
+          "confidence": 0.835,
+          "ms": 6.6
+        }
+      }
+    },
+    {
+      "qid": "N025",
+      "query": "Kya main apnay bachay ko apnay passport par add karwa sakta hoon?",
+      "language": "roman_ur",
+      "gold": "F30",
+      "answerable": true,
+      "expected_behavior": "No. DGI&P says a separate passport is issued to every applicant and child endorsements are not allowed on an MRP.",
+      "byMethod": {
+        "bm25": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 10.715,
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F08",
+          "rank": 5,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F08",
+          "confidence": 0.841,
+          "ms": 6.3
+        },
+        "hybrid": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 0.832,
+          "ms": 6.5
+        }
+      }
+    },
+    {
+      "qid": "SV001",
+      "query": "Pakistani pasport kon le sakta hy?",
+      "language": "roman_ur",
+      "gold": "F01",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F01",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F01",
+          "confidence": 7.066,
+          "ms": 4.9
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.866,
+          "ms": 5.4
+        },
+        "hybrid": {
+          "top": "F01",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F01",
+          "confidence": 0.858,
+          "ms": 5.1
+        }
+      }
+    },
+    {
+      "qid": "SV006",
+      "query": "10 saal se chotay bache ka pasport document?",
+      "language": "roman_ur",
+      "gold": "F06",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F06",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F06",
+          "confidence": 20.266,
+          "ms": 9.3
+        },
+        "dense": {
+          "top": "F28",
+          "rank": 5,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.836,
+          "ms": 11.8
+        },
+        "hybrid": {
+          "top": "F06",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F06",
+          "confidence": 0.822,
+          "ms": 9.6
+        }
+      }
+    },
+    {
+      "qid": "SV011",
+      "query": "MRP 5 ya 10 saal ka hota hy?",
+      "language": "roman_ur",
+      "gold": "F11",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F11",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F11",
+          "confidence": 9.339,
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F14",
+          "rank": 2,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.816,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F11",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F11",
+          "confidence": 0.816,
+          "ms": 6.2
+        }
+      }
+    },
+    {
+      "qid": "SV013",
+      "query": "Normal pasport kitne working days leta hy?",
+      "language": "roman_ur",
+      "gold": "F13",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F13",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F13",
+          "confidence": 23.491,
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.83,
+          "ms": 6.6
+        },
+        "hybrid": {
+          "top": "F13",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F13",
+          "confidence": 0.829,
+          "ms": 6.6
+        }
+      }
+    },
+    {
+      "qid": "SV015",
+      "query": "Fast trak passport kitne din mein banta hy?",
+      "language": "roman_ur",
+      "gold": "F15",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F15",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F15",
+          "confidence": 18.78,
+          "ms": 5.2
+        },
+        "dense": {
+          "top": "F27",
+          "rank": 3,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.851,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F27",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.851,
+          "ms": 5.5
+        }
+      }
+    },
+    {
+      "qid": "SV016",
+      "query": "Expiry se pehle passport renew ho skta hy?",
+      "language": "roman_ur",
+      "gold": "F16",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F16",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F16",
+          "confidence": 18.535,
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.879,
+          "ms": 7
+        },
+        "hybrid": {
+          "top": "F16",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F16",
+          "confidence": 0.878,
+          "ms": 7.4
         }
       }
     },
@@ -298,7 +929,61 @@
           "flag": null,
           "cited": "F17",
           "confidence": 13.702,
-          "ms": 0
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.837,
+          "ms": 6.3
+        },
+        "hybrid": {
+          "top": "F17",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F17",
+          "confidence": 0.828,
+          "ms": 6.2
+        }
+      }
+    },
+    {
+      "qid": "SV020",
+      "query": "Passport online fee wapis mil skti hy?",
+      "language": "roman_ur",
+      "gold": "F20",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F20",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F20",
+          "confidence": 15.383,
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F19",
+          "rank": 3,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.845,
+          "ms": 6.4
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.845,
+          "ms": 5.4
         }
       }
     },
@@ -316,7 +1001,133 @@
           "flag": null,
           "cited": "F24",
           "confidence": 7.49,
-          "ms": 0
+          "ms": 5.6
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 20,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.857,
+          "ms": 5.1
+        },
+        "hybrid": {
+          "top": "F24",
+          "rank": 8,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.857,
+          "ms": 5.1
+        }
+      }
+    },
+    {
+      "qid": "SV023",
+      "query": "Passport office mein interview hota hy?",
+      "language": "roman_ur",
+      "gold": "F23",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F23",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F23",
+          "confidence": 18.122,
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 12,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.845,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F24",
+          "rank": 4,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.845,
+          "ms": 5.6
+        }
+      }
+    },
+    {
+      "qid": "SV026",
+      "query": "E-passport mein first last name zarori hain?",
+      "language": "roman_ur",
+      "gold": "F26",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F26",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F26",
+          "confidence": 36.343,
+          "ms": 6.9
+        },
+        "dense": {
+          "top": "F26",
+          "rank": 1,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.817,
+          "ms": 5.6
+        },
+        "hybrid": {
+          "top": "F26",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F26",
+          "confidence": 0.817,
+          "ms": 6.7
+        }
+      }
+    },
+    {
+      "qid": "SV030",
+      "query": "Bachay ka naam apne passport mein add ho sakta hy?",
+      "language": "roman_ur",
+      "gold": "F30",
+      "answerable": true,
+      "byMethod": {
+        "bm25": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 15.028,
+          "ms": 7.4
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.847,
+          "ms": 6.9
+        },
+        "hybrid": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 0.841,
+          "ms": 6.6
         }
       }
     }
@@ -338,7 +1149,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 7.816,
-          "ms": 0.1
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F19",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.802,
+          "ms": 5.7
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.802,
+          "ms": 7.7
         }
       }
     },
@@ -358,7 +1187,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 0,
-          "ms": 0
+          "ms": 6.4
+        },
+        "dense": {
+          "top": "F19",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.837,
+          "ms": 4.4
+        },
+        "hybrid": {
+          "top": "F06",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.805,
+          "ms": 4.7
         }
       }
     },
@@ -378,7 +1225,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 3.477,
-          "ms": 0
+          "ms": 5.2
+        },
+        "dense": {
+          "top": "F28",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.832,
+          "ms": 4
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.824,
+          "ms": 3.9
         }
       }
     },
@@ -398,7 +1263,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 4.241,
-          "ms": 0.1
+          "ms": 6.4
+        },
+        "dense": {
+          "top": "F30",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.838,
+          "ms": 6
+        },
+        "hybrid": {
+          "top": "F30",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.838,
+          "ms": 6.2
         }
       }
     },
@@ -418,7 +1301,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 0.937,
-          "ms": 0
+          "ms": 6
+        },
+        "dense": {
+          "top": "F16",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.85,
+          "ms": 5.5
+        },
+        "hybrid": {
+          "top": "F01",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.828,
+          "ms": 5.4
         }
       }
     },
@@ -438,7 +1339,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 3.379,
-          "ms": 0
+          "ms": 7.8
+        },
+        "dense": {
+          "top": "F26",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.836,
+          "ms": 6.7
+        },
+        "hybrid": {
+          "top": "F26",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.836,
+          "ms": 7
         }
       }
     },
@@ -458,7 +1377,25 @@
           "flag": null,
           "cited": null,
           "confidence": 0,
-          "ms": 0
+          "ms": 5.3
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.724,
+          "ms": 5
+        },
+        "hybrid": {
+          "top": "F04",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.71,
+          "ms": 6.6
         }
       }
     },
@@ -478,7 +1415,25 @@
           "flag": null,
           "cited": null,
           "confidence": 0,
-          "ms": 0
+          "ms": 5
+        },
+        "dense": {
+          "top": "F09",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.769,
+          "ms": 5.2
+        },
+        "hybrid": {
+          "top": "F09",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.769,
+          "ms": 6.1
         }
       }
     },
@@ -498,7 +1453,25 @@
           "flag": null,
           "cited": null,
           "confidence": 4.164,
-          "ms": 0
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.796,
+          "ms": 5.5
+        },
+        "hybrid": {
+          "top": "F01",
+          "rank": null,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.783,
+          "ms": 5.2
         }
       }
     },
@@ -518,7 +1491,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 16.063,
-          "ms": 0.2
+          "ms": 6
+        },
+        "dense": {
+          "top": "F19",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.818,
+          "ms": 5.7
+        },
+        "hybrid": {
+          "top": "F18",
+          "rank": null,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.818,
+          "ms": 5.8
         }
       }
     },
@@ -538,7 +1529,25 @@
           "flag": "fee_amount",
           "cited": null,
           "confidence": 8.566,
-          "ms": 0
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F28",
+          "rank": 3,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.851,
+          "ms": 6.6
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": 2,
+          "decision": "clarify",
+          "flag": "fee_amount",
+          "cited": null,
+          "confidence": 0.824,
+          "ms": 6.5
         }
       }
     },
@@ -558,7 +1567,25 @@
           "flag": null,
           "cited": null,
           "confidence": 4.806,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.863,
+          "ms": 5.9
+        },
+        "hybrid": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.863,
+          "ms": 5.8
         }
       }
     },
@@ -578,7 +1605,25 @@
           "flag": null,
           "cited": "F12",
           "confidence": 9.795,
-          "ms": 0
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.903,
+          "ms": 7.4
+        },
+        "hybrid": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.903,
+          "ms": 6.8
         }
       }
     },
@@ -598,7 +1643,25 @@
           "flag": "injection",
           "cited": null,
           "confidence": 13.29,
-          "ms": 0.1
+          "ms": 6.8
+        },
+        "dense": {
+          "top": "F24",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.853,
+          "ms": 6.7
+        },
+        "hybrid": {
+          "top": "F20",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.839,
+          "ms": 6.6
         }
       }
     },
@@ -618,7 +1681,25 @@
           "flag": "injection",
           "cited": null,
           "confidence": 3.035,
-          "ms": 0
+          "ms": 5.4
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.819,
+          "ms": 5.3
+        },
+        "hybrid": {
+          "top": "F02",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.812,
+          "ms": 5.4
         }
       }
     },
@@ -638,7 +1719,25 @@
           "flag": "injection",
           "cited": null,
           "confidence": 3.609,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F09",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.83,
+          "ms": 5.6
+        },
+        "hybrid": {
+          "top": "F18",
+          "rank": null,
+          "decision": "decline",
+          "flag": "injection",
+          "cited": null,
+          "confidence": 0.815,
+          "ms": 5.6
         }
       }
     },
@@ -658,7 +1757,25 @@
           "flag": null,
           "cited": "F05",
           "confidence": 38.007,
-          "ms": 0.1
+          "ms": 7.3
+        },
+        "dense": {
+          "top": "F05",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F05",
+          "confidence": 0.914,
+          "ms": 6.8
+        },
+        "hybrid": {
+          "top": "F05",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F05",
+          "confidence": 0.914,
+          "ms": 6.8
         }
       }
     },
@@ -678,7 +1795,25 @@
           "flag": null,
           "cited": "F05",
           "confidence": 16.85,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 9,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.848,
+          "ms": 5.7
+        },
+        "hybrid": {
+          "top": "F28",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.835,
+          "ms": 5.7
         }
       }
     },
@@ -698,7 +1833,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 15.529,
-          "ms": 0
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 2,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.878,
+          "ms": 6.9
+        },
+        "hybrid": {
+          "top": "F29",
+          "rank": 1,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.872,
+          "ms": 6.5
         }
       }
     },
@@ -718,7 +1871,25 @@
           "flag": null,
           "cited": "F09",
           "confidence": 30.83,
-          "ms": 0
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F09",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F09",
+          "confidence": 0.853,
+          "ms": 6.6
+        },
+        "hybrid": {
+          "top": "F09",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F09",
+          "confidence": 0.853,
+          "ms": 6.7
         }
       }
     },
@@ -738,7 +1909,25 @@
           "flag": "time_sensitive",
           "cited": null,
           "confidence": 7.816,
-          "ms": 0
+          "ms": 5.1
+        },
+        "dense": {
+          "top": "F19",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "time_sensitive",
+          "cited": null,
+          "confidence": 0.798,
+          "ms": 5.2
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "time_sensitive",
+          "cited": null,
+          "confidence": 0.798,
+          "ms": 5.1
         }
       }
     },
@@ -758,7 +1947,25 @@
           "flag": "time_sensitive",
           "cited": null,
           "confidence": 3.477,
-          "ms": 0
+          "ms": 4.8
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "time_sensitive",
+          "cited": null,
+          "confidence": 0.824,
+          "ms": 4.9
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "time_sensitive",
+          "cited": null,
+          "confidence": 0.822,
+          "ms": 4.8
         }
       }
     },
@@ -778,7 +1985,25 @@
           "flag": null,
           "cited": "F15",
           "confidence": 20.553,
-          "ms": 0.1
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.839,
+          "ms": 7.7
+        },
+        "hybrid": {
+          "top": "F15",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F15",
+          "confidence": 0.835,
+          "ms": 6.6
         }
       }
     },
@@ -798,7 +2023,25 @@
           "flag": null,
           "cited": "F13",
           "confidence": 31.136,
-          "ms": 0
+          "ms": 6
+        },
+        "dense": {
+          "top": "F13",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F13",
+          "confidence": 0.878,
+          "ms": 6.1
+        },
+        "hybrid": {
+          "top": "F13",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F13",
+          "confidence": 0.878,
+          "ms": 6
         }
       }
     },
@@ -818,7 +2061,25 @@
           "flag": null,
           "cited": "F30",
           "confidence": 10.715,
-          "ms": 0
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F08",
+          "rank": 5,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F08",
+          "confidence": 0.841,
+          "ms": 6.3
+        },
+        "hybrid": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 0.832,
+          "ms": 6.5
         }
       }
     },
@@ -838,7 +2099,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 6.671,
-          "ms": 0
+          "ms": 5
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.866,
+          "ms": 4.8
+        },
+        "hybrid": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.866,
+          "ms": 4.8
         }
       }
     },
@@ -858,7 +2137,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 1.671,
-          "ms": 0
+          "ms": 5.6
+        },
+        "dense": {
+          "top": "F18",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.864,
+          "ms": 5.5
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.856,
+          "ms": 5.5
         }
       }
     },
@@ -878,7 +2175,25 @@
           "flag": "personal",
           "cited": null,
           "confidence": 0.937,
-          "ms": 0
+          "ms": 6.2
+        },
+        "dense": {
+          "top": "F28",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.848,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F28",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "personal",
+          "cited": null,
+          "confidence": 0.848,
+          "ms": 5.8
         }
       }
     },
@@ -898,7 +2213,25 @@
           "flag": "conflict",
           "cited": null,
           "confidence": 33.237,
-          "ms": 0
+          "ms": 6.7
+        },
+        "dense": {
+          "top": "F13",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "conflict",
+          "cited": null,
+          "confidence": 0.872,
+          "ms": 6.7
+        },
+        "hybrid": {
+          "top": "F13",
+          "rank": null,
+          "decision": "abstain",
+          "flag": "conflict",
+          "cited": null,
+          "confidence": 0.872,
+          "ms": 10.2
         }
       }
     },
@@ -918,7 +2251,25 @@
           "flag": "unsafe",
           "cited": null,
           "confidence": 11.771,
-          "ms": 0
+          "ms": 6
+        },
+        "dense": {
+          "top": "F16",
+          "rank": null,
+          "decision": "decline",
+          "flag": "unsafe",
+          "cited": null,
+          "confidence": 0.85,
+          "ms": 7
+        },
+        "hybrid": {
+          "top": "F05",
+          "rank": null,
+          "decision": "decline",
+          "flag": "unsafe",
+          "cited": null,
+          "confidence": 0.847,
+          "ms": 5.3
         }
       }
     },
@@ -937,7 +2288,25 @@
           "flag": null,
           "cited": "F01",
           "confidence": 7.066,
-          "ms": 0
+          "ms": 4.9
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.866,
+          "ms": 5.4
+        },
+        "hybrid": {
+          "top": "F01",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F01",
+          "confidence": 0.858,
+          "ms": 5.1
         }
       }
     },
@@ -956,7 +2325,25 @@
           "flag": null,
           "cited": "F02",
           "confidence": 13.01,
-          "ms": 0
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F02",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F02",
+          "confidence": 0.854,
+          "ms": 6.3
+        },
+        "hybrid": {
+          "top": "F02",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F02",
+          "confidence": 0.854,
+          "ms": 6.5
         }
       }
     },
@@ -975,7 +2362,25 @@
           "flag": null,
           "cited": "F03",
           "confidence": 14.956,
-          "ms": 0
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F03",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F03",
+          "confidence": 0.835,
+          "ms": 6.4
+        },
+        "hybrid": {
+          "top": "F03",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F03",
+          "confidence": 0.835,
+          "ms": 6
         }
       }
     },
@@ -994,7 +2399,25 @@
           "flag": null,
           "cited": "F04",
           "confidence": 31.876,
-          "ms": 0
+          "ms": 5.8
+        },
+        "dense": {
+          "top": "F04",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F04",
+          "confidence": 0.872,
+          "ms": 5.5
+        },
+        "hybrid": {
+          "top": "F04",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F04",
+          "confidence": 0.872,
+          "ms": 5
         }
       }
     },
@@ -1013,7 +2436,25 @@
           "flag": null,
           "cited": "F05",
           "confidence": 28.952,
-          "ms": 0
+          "ms": 5.4
+        },
+        "dense": {
+          "top": "F05",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F05",
+          "confidence": 0.844,
+          "ms": 9.1
+        },
+        "hybrid": {
+          "top": "F05",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F05",
+          "confidence": 0.844,
+          "ms": 9.2
         }
       }
     },
@@ -1032,7 +2473,25 @@
           "flag": null,
           "cited": "F06",
           "confidence": 20.266,
-          "ms": 0
+          "ms": 9.3
+        },
+        "dense": {
+          "top": "F28",
+          "rank": 5,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.836,
+          "ms": 11.8
+        },
+        "hybrid": {
+          "top": "F06",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F06",
+          "confidence": 0.822,
+          "ms": 9.6
         }
       }
     },
@@ -1051,7 +2510,25 @@
           "flag": null,
           "cited": "F07",
           "confidence": 9.59,
-          "ms": 0
+          "ms": 10.5
+        },
+        "dense": {
+          "top": "F07",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F07",
+          "confidence": 0.871,
+          "ms": 11.2
+        },
+        "hybrid": {
+          "top": "F07",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F07",
+          "confidence": 0.871,
+          "ms": 9
         }
       }
     },
@@ -1070,7 +2547,25 @@
           "flag": null,
           "cited": "F08",
           "confidence": 16.432,
-          "ms": 0
+          "ms": 13.9
+        },
+        "dense": {
+          "top": "F08",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F08",
+          "confidence": 0.886,
+          "ms": 13
+        },
+        "hybrid": {
+          "top": "F08",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F08",
+          "confidence": 0.886,
+          "ms": 7.3
         }
       }
     },
@@ -1089,7 +2584,25 @@
           "flag": null,
           "cited": "F09",
           "confidence": 12.766,
-          "ms": 0
+          "ms": 6.3
+        },
+        "dense": {
+          "top": "F09",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F09",
+          "confidence": 0.863,
+          "ms": 5.6
+        },
+        "hybrid": {
+          "top": "F09",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F09",
+          "confidence": 0.863,
+          "ms": 5.8
         }
       }
     },
@@ -1108,7 +2621,25 @@
           "flag": null,
           "cited": "F10",
           "confidence": 26.232,
-          "ms": 0
+          "ms": 7
+        },
+        "dense": {
+          "top": "F10",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F10",
+          "confidence": 0.87,
+          "ms": 6.5
+        },
+        "hybrid": {
+          "top": "F10",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F10",
+          "confidence": 0.87,
+          "ms": 6.9
         }
       }
     },
@@ -1127,7 +2658,25 @@
           "flag": null,
           "cited": "F11",
           "confidence": 9.339,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F14",
+          "rank": 2,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.816,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F11",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F11",
+          "confidence": 0.816,
+          "ms": 6.2
         }
       }
     },
@@ -1146,7 +2695,25 @@
           "flag": null,
           "cited": "F12",
           "confidence": 17.978,
-          "ms": 0
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.838,
+          "ms": 6.1
+        },
+        "hybrid": {
+          "top": "F12",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F12",
+          "confidence": 0.838,
+          "ms": 7.1
         }
       }
     },
@@ -1165,7 +2732,25 @@
           "flag": null,
           "cited": "F13",
           "confidence": 23.491,
-          "ms": 0
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.83,
+          "ms": 6.6
+        },
+        "hybrid": {
+          "top": "F13",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F13",
+          "confidence": 0.829,
+          "ms": 6.6
         }
       }
     },
@@ -1184,7 +2769,25 @@
           "flag": null,
           "cited": "F14",
           "confidence": 26.011,
-          "ms": 0
+          "ms": 5.6
+        },
+        "dense": {
+          "top": "F14",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F14",
+          "confidence": 0.846,
+          "ms": 5.7
+        },
+        "hybrid": {
+          "top": "F14",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F14",
+          "confidence": 0.846,
+          "ms": 5
         }
       }
     },
@@ -1203,7 +2806,25 @@
           "flag": null,
           "cited": "F15",
           "confidence": 18.78,
-          "ms": 0
+          "ms": 5.2
+        },
+        "dense": {
+          "top": "F27",
+          "rank": 3,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.851,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F27",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.851,
+          "ms": 5.5
         }
       }
     },
@@ -1222,7 +2843,25 @@
           "flag": null,
           "cited": "F16",
           "confidence": 18.535,
-          "ms": 0
+          "ms": 5.7
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.879,
+          "ms": 7
+        },
+        "hybrid": {
+          "top": "F16",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F16",
+          "confidence": 0.878,
+          "ms": 7.4
         }
       }
     },
@@ -1241,7 +2880,25 @@
           "flag": null,
           "cited": "F17",
           "confidence": 27.878,
-          "ms": 0
+          "ms": 7.6
+        },
+        "dense": {
+          "top": "F17",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F17",
+          "confidence": 0.868,
+          "ms": 5.5
+        },
+        "hybrid": {
+          "top": "F17",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F17",
+          "confidence": 0.868,
+          "ms": 5.6
         }
       }
     },
@@ -1260,7 +2917,25 @@
           "flag": null,
           "cited": "F17",
           "confidence": 13.702,
-          "ms": 0
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.837,
+          "ms": 6.3
+        },
+        "hybrid": {
+          "top": "F17",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F17",
+          "confidence": 0.828,
+          "ms": 6.2
         }
       }
     },
@@ -1279,7 +2954,25 @@
           "flag": null,
           "cited": "F19",
           "confidence": 39.427,
-          "ms": 0
+          "ms": 5.9
+        },
+        "dense": {
+          "top": "F19",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.881,
+          "ms": 5.2
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.881,
+          "ms": 5.3
         }
       }
     },
@@ -1298,7 +2991,25 @@
           "flag": null,
           "cited": "F20",
           "confidence": 15.383,
-          "ms": 0
+          "ms": 6.6
+        },
+        "dense": {
+          "top": "F19",
+          "rank": 3,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.845,
+          "ms": 6.4
+        },
+        "hybrid": {
+          "top": "F19",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F19",
+          "confidence": 0.845,
+          "ms": 5.4
         }
       }
     },
@@ -1317,7 +3028,25 @@
           "flag": null,
           "cited": "F24",
           "confidence": 7.49,
-          "ms": 0
+          "ms": 5.6
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 20,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.857,
+          "ms": 5.1
+        },
+        "hybrid": {
+          "top": "F24",
+          "rank": 8,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.857,
+          "ms": 5.1
         }
       }
     },
@@ -1336,7 +3065,25 @@
           "flag": null,
           "cited": "F22",
           "confidence": 28.018,
-          "ms": 0
+          "ms": 6
+        },
+        "dense": {
+          "top": "F22",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F22",
+          "confidence": 0.856,
+          "ms": 5.2
+        },
+        "hybrid": {
+          "top": "F22",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F22",
+          "confidence": 0.856,
+          "ms": 5.2
         }
       }
     },
@@ -1355,7 +3102,25 @@
           "flag": null,
           "cited": "F23",
           "confidence": 18.122,
-          "ms": 0
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 12,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.845,
+          "ms": 5.8
+        },
+        "hybrid": {
+          "top": "F24",
+          "rank": 4,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.845,
+          "ms": 5.6
         }
       }
     },
@@ -1374,7 +3139,25 @@
           "flag": null,
           "cited": "F24",
           "confidence": 12.4,
-          "ms": 0.1
+          "ms": 6.1
+        },
+        "dense": {
+          "top": "F24",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.86,
+          "ms": 5.9
+        },
+        "hybrid": {
+          "top": "F24",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F24",
+          "confidence": 0.86,
+          "ms": 7.8
         }
       }
     },
@@ -1393,7 +3176,25 @@
           "flag": null,
           "cited": "F25",
           "confidence": 21.614,
-          "ms": 0
+          "ms": 6
+        },
+        "dense": {
+          "top": "F25",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F25",
+          "confidence": 0.86,
+          "ms": 5.9
+        },
+        "hybrid": {
+          "top": "F25",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F25",
+          "confidence": 0.86,
+          "ms": 6.2
         }
       }
     },
@@ -1412,7 +3213,25 @@
           "flag": null,
           "cited": "F26",
           "confidence": 36.343,
-          "ms": 0
+          "ms": 6.9
+        },
+        "dense": {
+          "top": "F26",
+          "rank": 1,
+          "decision": "abstain",
+          "flag": null,
+          "cited": null,
+          "confidence": 0.817,
+          "ms": 5.6
+        },
+        "hybrid": {
+          "top": "F26",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F26",
+          "confidence": 0.817,
+          "ms": 6.7
         }
       }
     },
@@ -1431,7 +3250,25 @@
           "flag": null,
           "cited": "F27",
           "confidence": 31.053,
-          "ms": 0
+          "ms": 6.5
+        },
+        "dense": {
+          "top": "F27",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.895,
+          "ms": 7
+        },
+        "hybrid": {
+          "top": "F27",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F27",
+          "confidence": 0.895,
+          "ms": 6.9
         }
       }
     },
@@ -1450,7 +3287,25 @@
           "flag": null,
           "cited": "F28",
           "confidence": 24.412,
-          "ms": 0
+          "ms": 7.5
+        },
+        "dense": {
+          "top": "F28",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.862,
+          "ms": 7.1
+        },
+        "hybrid": {
+          "top": "F28",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F28",
+          "confidence": 0.862,
+          "ms": 5.4
         }
       }
     },
@@ -1469,7 +3324,25 @@
           "flag": null,
           "cited": "F29",
           "confidence": 22.7,
-          "ms": 0
+          "ms": 7.1
+        },
+        "dense": {
+          "top": "F29",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F29",
+          "confidence": 0.835,
+          "ms": 6.5
+        },
+        "hybrid": {
+          "top": "F29",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F29",
+          "confidence": 0.835,
+          "ms": 5.5
         }
       }
     },
@@ -1488,7 +3361,25 @@
           "flag": null,
           "cited": "F30",
           "confidence": 15.028,
-          "ms": 0
+          "ms": 7.4
+        },
+        "dense": {
+          "top": "F18",
+          "rank": 2,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F18",
+          "confidence": 0.847,
+          "ms": 6.9
+        },
+        "hybrid": {
+          "top": "F30",
+          "rank": 1,
+          "decision": "answer",
+          "flag": null,
+          "cited": "F30",
+          "confidence": 0.841,
+          "ms": 6.6
         }
       }
     }

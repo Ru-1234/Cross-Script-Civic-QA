@@ -2,6 +2,11 @@
   "bm25": 6.268,
   "dense": 0.829,
   "hybrid": 0.81,
+  "margin": {
+    "bm25": 6.268,
+    "dense": 0.06,
+    "hybrid": 0.06
+  },
   "calibrated": true,
-  "note": "Calibrated on 90 train_dev questions and 12 dev negatives (balanced accuracy)."
+  "note": "Calibrated on 90 train_dev questions and 12 dev negatives: thresholds by balanced accuracy, shaky-match margins by answer utility."
 }
